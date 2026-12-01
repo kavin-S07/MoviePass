@@ -1,0 +1,21 @@
+/* Stage 8: profile, sessions, notifications */
+.profile-edit-form { display:flex; flex-direction:column; gap:10px; }
+.profile-edit-form label { display:flex; flex-direction:column; gap:4px; color: var(--text-secondary); }
+.profile-edit-form input { padding:10px; border-radius: var(--radius-md); border:1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); transition: border-color var(--transition); }
+.profile-edit-form input:disabled { opacity:.7; }
+.sessions-list, .notifications-list { display:flex; flex-direction:column; gap:10px; }
+.session-item, .notification-item { background: var(--bg-card); border:1px solid var(--border-color); border-radius: var(--radius-lg); padding:12px; display:flex; gap:12px; justify-content:space-between; align-items:flex-start; box-shadow: var(--shadow-sm); }
+.session-item.current { border-color: rgba(100,68,228,.45); background: rgba(100,68,228,.04); }
+.session-main, .notification-main { flex:1; min-width:0; }
+.session-actions, .notification-actions { display:flex; gap:8px; flex-shrink:0; }
+.notification-item.unread { border-color: rgba(217,119,6,.35); background: rgba(217,119,6,.06); }
+.notification-top { display:flex; justify-content:space-between; gap:10px; align-items:center; }
+.notification-main p { margin:6px 0; color: var(--text-primary); }
+.notif-btn { position:relative; }
+.notif-badge { position:absolute; top:-4px; right:-4px; background: var(--brand-primary); color:#fff; border-radius:999px; font-size:10px; line-height:1; padding:2px 5px; min-width:16px; text-align:center; }
+.danger-btn { border-color: rgba(220,38,38,.45) !important; color:#fecaca !important; background:#fff !important; }
+@media (max-width: 900px) {
+  .ticket-body-grid, .checkout-grid { grid-template-columns: 1fr; }
+  .session-item, .notification-item { flex-direction:column; }
+}
+

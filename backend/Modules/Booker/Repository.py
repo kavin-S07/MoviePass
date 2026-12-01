@@ -144,7 +144,7 @@ def _valid_show_base_query(db: Session, movie_id: int):
     )
 
 
-def list_movie_available_dates(db: Session, movie_id: int, city: str | None = None, days_ahead: int = 14):
+def list_movie_available_dates(db: Session, movie_id: int, city: str | None = None, days_ahead: int = 30):
     today = date.today()
     end_date = today + timedelta(days=max(1, days_ahead) - 1)
     now_dt = datetime.now()

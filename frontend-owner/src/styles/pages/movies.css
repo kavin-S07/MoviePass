@@ -1,0 +1,110 @@
+/* ---------- Owner Movies page: match Ticket Booker movie cards ---------- */
+.owner-movies-page .movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.75rem, 1fr));
+  gap: 1rem;
+}
+.owner-movies-page .movie-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  box-shadow: none;
+}
+.owner-movies-page .movie-card:hover {
+  transform: translateY(-0.125rem);
+  border-color: #DDD6FE;
+  box-shadow: none;
+}
+.owner-movies-page .movie-card-poster-wrap {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+.owner-movies-page .movie-card-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  border-bottom: none;
+}
+.owner-movies-page .movie-card-poster.placeholder-poster,
+.owner-movies-page .movie-card-poster.placeholder-poster.hidden { display: none; }
+.owner-movies-page .movie-card-poster.placeholder-poster:not(.hidden) {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1F2937, #E7E5F0);
+  color: #7A7A8C;
+  font-weight: 600;
+}
+.owner-movies-page .movie-card-poster-wrap .status-badge {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  margin: 0;
+  border: none;
+  backdrop-filter: blur(0.125rem);
+}
+.owner-movies-page .status-badge { border-radius: 62.4375rem; padding: 0.25rem 0.625rem; font-size: .75rem; font-weight: 600; }
+.owner-movies-page .badge-soon { background: rgba(245,158,11,.18); color: #fbbf24; }
+.owner-movies-page .badge-book { background: rgba(100,68,228,.18); color: #DC2626; }
+.owner-movies-page .badge-released { background: rgba(59,130,246,.18); color: #9988DC; }
+.owner-movies-page .movie-card-body {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+.owner-movies-page .movie-card-title {
+  margin: 0 0 0.125rem;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.owner-movies-page .movie-card-meta {
+  color: var(--text-secondary);
+  margin: 0.25rem 0;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.owner-movies-page .movie-card-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+.owner-movies-page .movie-card-actions .btn-secondary,
+.owner-movies-page .movie-card-actions .btn-small {
+  border-radius: 0.625rem;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  font-size: .85rem;
+}
+.owner-movies-page .movie-card-actions .btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+.owner-movies-page .movie-card-actions .btn-secondary:hover { border-color: #DDD6FE; background: rgba(255,255,255,.02); }
+.owner-movies-page .movie-card-actions .btn-small.danger {
+  background: rgba(239,68,68,.12);
+  color: #DC2626;
+  border: 1px solid rgba(239,68,68,.3);
+}
+.owner-movies-page .owner-movie-confirm { margin-top: 0.5rem; }
+.owner-movies-page .owner-movie-confirm span { color: var(--text-secondary); font-size: .85rem; }
+.owner-movies-page .owner-movie-confirm > div { display:flex; gap:0.5rem; }
+

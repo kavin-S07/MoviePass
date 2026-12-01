@@ -1,0 +1,18 @@
+/* Stage 6: checkout and payment */
+.checkout-page, .payment-result-page { color: var(--text-primary); }
+.checkout-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,280px), 1fr)); gap:14px; }
+.checkout-card, .result-card { background: var(--bg-card); border:1px solid var(--border-color); border-radius: var(--radius-lg); padding:16px; box-shadow: var(--shadow-sm); }
+.checkout-card h2, .checkout-card h3 { margin-top:0; color: var(--text-primary); }
+.payment-method-option { border:1px solid var(--border-color); border-radius: var(--radius-lg); padding:12px; background: var(--bg-secondary); transition: all var(--transition); }
+.payment-method-option.selected { border-color: var(--brand-primary); background: rgba(100,68,228,.08); box-shadow: 0 0 0 3px rgba(100,68,228,.10); }
+.payment-processing-state p { margin:6px 0; color: var(--text-secondary); }
+.sandbox-verify-form { margin-top:12px; display:flex; flex-direction:column; gap:10px; }
+.sandbox-verify-form label { display:flex; flex-direction:column; gap:4px; color: var(--text-secondary); }
+.sandbox-verify-form input { padding:10px; border-radius: var(--radius-md); border:1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); }
+.warning-note { color:#92400E; }
+.result-card.success { border-color: rgba(22,163,74,.4); }
+.result-card.failed { border-color: rgba(220,38,38,.4); }
+.result-card h1 { margin-top:0; color: var(--text-primary); }
+.result-details { margin: 14px 0; }
+.result-actions { margin-top: 12px; }
+

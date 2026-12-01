@@ -145,6 +145,10 @@ export default function ScreensPage({ onNavigate, openPicker = false }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [pickerOpen])
 
+  function openPreview(screen) {
+    onNavigate('screen-preview', screen.screen_id)
+  }
+
   async function handleDelete(screen, theatreId) {
 
     setBusyId(screen.screen_id)
@@ -336,7 +340,15 @@ export default function ScreensPage({ onNavigate, openPicker = false }) {
                 ) : (
                   <div className="scr-cards">
                     {screens.map((screen) => (
-                      <article key={screen.screen_id} className="scr-card">
+                      <article
+                        key={screen.screen_id}
+                        className="scr-card scr-card-clickable"
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Preview ${screen.screen_name}`}
+                        onClick={(e) => { if (e.target.closest('button')) return; openPreview(screen) }}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPreview(screen) } }}
+                      >
                         <MiniSeatMap rows={screen.no_of_rows} cols={screen.no_of_columns} />
 
                         <div className="scr-card-body">

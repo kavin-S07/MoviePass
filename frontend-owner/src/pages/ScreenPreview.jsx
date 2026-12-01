@@ -17,7 +17,7 @@ import {
 
 const REDIRECT_DELAY_MS = 1600
 
-export default function ScreenPreview({ theatreId, payload, onBack, onDone }) {
+export default function ScreenPreview({ theatreId, payload, onBack, onDone, readOnly = false }) {
 
   const { token } = useAuth()
 
@@ -72,7 +72,8 @@ export default function ScreenPreview({ theatreId, payload, onBack, onDone }) {
 
       active++
 
-      if (seat.category && counts[seat.category] !== undefined) counts[seat.category] += 1
+      const catName = seat.category || seat.category_name
+      if (catName && counts[catName] !== undefined) counts[catName] += 1
     }
 
     const revenue = categories.reduce(
@@ -340,8 +341,8 @@ export default function ScreenPreview({ theatreId, payload, onBack, onDone }) {
                             : (
                               <div
                                 className={`seat seat-static ${blocked ? 'seat-unavailable' : ''}`}
-                                style={blocked ? undefined : { background: colorOf(seat.category), borderColor: colorOf(seat.category) }}
-                                title={`${seat.seat_name}${blocked ? ' • unavailable' : ` • ${seat.category || ''}`}`}
+                                style={blocked ? undefined : { background: colorOf(seat.category || seat.category_name), borderColor: colorOf(seat.category || seat.category_name) }}
+                                title={`${seat.seat_name}${blocked ? ' • unavailable' : ` • ${seat.category || seat.category_name || ''}`}`}
                               >
                                 {seat.seat_name}
                               </div>
@@ -388,7 +389,7 @@ export default function ScreenPreview({ theatreId, payload, onBack, onDone }) {
         </section>
       </div>
 
-      {confirming && !saved && (
+      {!readOnly && confirming && !saved && (
         <div className="asw-confirm" role="alertdialog" aria-labelledby="asw-confirm-title">
           <div>
             <strong id="asw-confirm-title">
@@ -409,6 +410,7 @@ export default function ScreenPreview({ theatreId, payload, onBack, onDone }) {
         </div>
       )}
 
+      {!readOnly && (
       <div className="asw-actionbar">
         <p className="muted asw-hint">Step 3 of 3 · Nothing is saved until you confirm.</p>
         <div className="asw-actionbar-buttons">
@@ -425,6 +427,7 @@ export default function ScreenPreview({ theatreId, payload, onBack, onDone }) {
           </button>
         </div>
       </div>
+      )}
     </div>
   )
 }

@@ -1,0 +1,89 @@
+/* ---------- Responsive ---------- */
+
+@media (max-width: 737px) {
+  .dx-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 603px) {
+  .app-main { padding: 1rem 0.875rem 3rem; }
+
+  .sb {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    width: 17.5rem;
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+
+  .sb.is-open {
+    transform: none;
+    box-shadow: 0 0 3.75rem rgba(0, 0, 0, 0.6);
+  }
+
+  .sb-toggle { display: none; }
+  .sb-close { display: inline-flex; }
+
+  .sb-item.is-active::before { left: -0.6875rem; }
+
+  .nb { padding: 0 0.875rem; }
+  .nb-menu { display: inline-flex; }
+
+  .dx-hero { padding: 1.25rem; }
+  .dx-hero h1 { font-size: 1.375rem; }
+  .scr-head h1 { font-size: 1.375rem; }
+}
+
+@media (max-width: 429px) {
+  .nb-user-text,
+  .nb-user .nb-caret { display: none; }
+
+  .nb-user { padding: 0.1875rem; }
+
+  .nb-crumbs li:not(.is-current) { display: none; }
+
+  .dx-hero-actions { width: 100%; }
+  .dx-hero-actions .dx-btn { flex: 1 1 calc(50% - 0.625rem); justify-content: center; }
+}
+
+/* ---------- Responsive overrides (ui layer) ---------- */
+@media (max-width: 686px) {
+  .app-main { padding: 1.25rem 1.25rem 2.5rem; }
+  .nb { padding: 0 1rem; }
+  .dx-hero { padding: 1.25rem; }
+}
+
+@media (max-width: 603px) {
+  .sb.is-open { width: min(17.5rem, 86vw); }
+  .dx-hero { flex-direction: column; align-items: stretch; }
+  .dx-hero-actions { width: 100%; flex-wrap: wrap; }
+  .dx-hero-actions .dx-btn, .dx-hero-actions button { flex: 1 1 11.25rem; }
+}
+
+@media (max-width: 429px) {
+  .app-main { padding: 0.875rem 0.75rem 1.75rem; }
+  .nb { height: auto; min-height: 3.5rem; padding: 0.5rem 0.625rem; gap: 0.5rem; flex-wrap: wrap; }
+  .nb-crumbs { order: 3; width: 100%; }
+  .nb-crumbs ol { white-space: normal; flex-wrap: wrap; row-gap: 0.125rem; }
+  .nb-actions { gap: 0.5rem; }
+  .nb-create span { display: inline; }
+  .scr-head { flex-direction: column; align-items: stretch; }
+  .scr-filters { flex-direction: column; align-items: stretch; }
+  .scr-search { width: 100%; min-width: 0; }
+  .scr-group-head { flex-direction: column; align-items: stretch; }
+  .scr-group-actions { width: 100%; }
+  .scr-group-actions .btn-primary, .scr-group-actions .btn-secondary { flex: 1 1 10rem; }
+  .scr-card-top { flex-wrap: wrap; }
+}
+
+@media (max-width: 322px) {
+  .sb { width: min(17.5rem, 92vw); }
+  .nb-create { padding: 0.5rem 0.625rem; }
+  .nb-menu-pop { left: auto; right: 0; }
+  .dx, .scr { gap: 0.875rem; }
+  .dx-kpis { grid-template-columns: 1fr; }
+  .scr-stats { grid-template-columns: 1fr 1fr; }
+  .scr-meta { grid-template-columns: 1fr; }
+}

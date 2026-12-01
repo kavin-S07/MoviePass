@@ -1,0 +1,64 @@
+/* ---------- Add Movie: browse existing movies ("Show Movies") ---------- */
+.movie-browser {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.movie-browser-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.movie-browser-head h2 { margin: 0; font-size: 1.125rem; }
+.movie-browser-head p { margin: 0.125rem 0 0; font-size: 0.85rem; color: var(--text-secondary); }
+.movie-browser-search {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+}
+.movie-browser-search:focus { border-color: var(--brand-primary); }
+.movie-browser-status { margin: 0; font-size: 0.875rem; color: var(--text-secondary); }
+.movie-browser-scroll {
+  max-height: 34rem;
+  overflow-y: auto;
+  padding: 0.125rem;
+}
+.movie-browser-more { display: flex; justify-content: center; }
+.movie-browser.owner-movies-page .movie-card.is-selected {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 0.125rem rgba(100, 68, 228, 0.18);
+}
+
+.movie-source-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #DDD6FE;
+  border-radius: 0.5rem;
+  background: rgba(100, 68, 228, 0.06);
+}
+.movie-source-banner p { margin: 0; display: flex; flex-direction: column; gap: 0.125rem; }
+.movie-source-banner strong { color: var(--text-primary); font-size: 0.9rem; }
+.movie-source-banner span { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4; }
+
+@media (max-width: 603px) {
+  .movie-browser.owner-movies-page .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+  }
+  .movie-browser-scroll { max-height: 28rem; }
+  .movie-source-banner { flex-direction: column; align-items: stretch; }
+}
+

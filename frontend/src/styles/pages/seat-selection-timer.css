@@ -1,0 +1,17 @@
+/* ---------- Seat-hold timer pill ---------- */
+.lock-timer {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); color: #166534;
+  white-space: nowrap;
+}
+.lock-timer-icon { font-size: 1.1rem; line-height: 1; }
+.lock-timer-text { display: flex; flex-direction: column; line-height: 1.1; }
+.lock-timer-text small { font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; opacity: .85; }
+.lock-timer-text strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.lock-timer.warn { background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.5); color: #92400e; }
+.lock-timer.urgent, .lock-timer.expired { background: rgba(220,38,38,.10); border-color: rgba(220,38,38,.45); color: #b91c1c; }
+.lock-timer.urgent strong { animation: lockTimerPulse 1s ease-in-out infinite; }
+@keyframes lockTimerPulse { 50% { opacity: .55; } }
+.checkout-lock-timer { margin: 0 0 14px; }
+

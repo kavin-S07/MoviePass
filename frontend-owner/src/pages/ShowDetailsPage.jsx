@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 
 import { useAuth } from '../context/AuthContext'
 import { fetchShowBookingSummary, fetchShowSeats } from '../services/shows'
+import { buildGridTemplate, cleanGaps, fitSeatSize, gridVars, toDesignPx, rowLabel, seatKey } from './seatLayoutUtils'
+import '../styles/pages/add-screen.css'
 
 function fmtTime(t) {
   if (!t) return ''
@@ -11,11 +13,6 @@ function fmtTime(t) {
 function money(n) {
   const num = Number(n || 0)
   return `₹${num.toFixed(2)}`
-}
-
-function normalizeGaps(gaps) {
-  if (!Array.isArray(gaps)) return new Set()
-  return new Set(gaps.map((g) => Number(g)).filter((n) => Number.isFinite(n)))
 }
 
 export default function ShowDetailsPage({ showId, onNavigate }) {
@@ -52,46 +49,45 @@ export default function ShowDetailsPage({ showId, onNavigate }) {
   const layoutConfig = seatLayout?.layout_config || {}
   const rowLabels = Array.isArray(layoutConfig.row_labels) ? layoutConfig.row_labels : []
   const columnLabels = Array.isArray(layoutConfig.column_labels) ? layoutConfig.column_labels : []
-  const rowGaps = useMemo(() => normalizeGaps(layoutConfig.row_gaps), [layoutConfig.row_gaps])
   const maxRow = seatLayout?.no_of_rows || 0
   const maxCol = seatLayout?.no_of_columns || 0
-  const cols = Array.from({ length: maxCol }, (_, i) => i + 1)
 
-  const seatsByPos = useMemo(() => {
+  function seatStatusClass(seat) {
+    const status = seat?.availability_status
+    if (status === 'BOOKED') return 'seat-booked'
+    if (status === 'LOCKED' || status === 'LOCKED_BY_YOU') return 'seat-locked'
+    if (status === 'INACTIVE') return 'seat-unavailable'
+    return ''
+  }
+
+  const categories = seatLayout?.categories || []
+  const colorOf = (name) => categories.find((c) => c.category_name === name)?.color || '#7A7A8C'
+
+  const vGaps = useMemo(() => cleanGaps(layoutConfig.column_gaps, maxCol), [layoutConfig.column_gaps, maxCol])
+  const hGaps = useMemo(() => cleanGaps(layoutConfig.row_gaps, maxRow), [layoutConfig.row_gaps, maxRow])
+  const template = useMemo(() => buildGridTemplate(maxCol, vGaps), [maxCol, vGaps])
+  const vGapSet = useMemo(() => new Set(vGaps), [vGaps])
+  const hGapSet = useMemo(() => new Set(hGaps), [hGaps])
+
+  const seatMap = useMemo(() => {
     const map = new Map()
-    ;(seatLayout?.seats || []).forEach((s) => map.set(`${s.row_number}:${s.column_number}`, s))
+    ;(seatLayout?.seats || []).forEach((s) => map.set(seatKey(s.row_number - 1, s.column_number - 1), s))
     return map
   }, [seatLayout])
 
-  const seatRows = useMemo(() => {
-    const out = []
-    for (let r = 1; r <= maxRow; r += 1) {
-      let has = false
-      for (let c = 1; c <= maxCol; c += 1) {
-        if (seatsByPos.has(`${r}:${c}`)) { has = true; break }
-      }
-      out.push({ r, empty: !has })
+  const mapRef = useRef(null)
+  const [seatSize, setSeatSize] = useState(30)
+
+  useEffect(() => {
+    const fit = () => {
+      const el = mapRef.current
+      if (!el || !maxCol) return
+      setSeatSize(fitSeatSize(toDesignPx(el.clientWidth) - 32, maxCol, vGaps.length))
     }
-    return out
-  }, [seatsByPos, maxRow, maxCol])
-
-  const rowAisles = useMemo(() => {
-    const set = new Set()
-    rowGaps.forEach((g) => {
-      if (Number.isInteger(g) && g >= 0 && g <= maxRow - 2) set.add(g + 1)
-    })
-    return set
-  }, [rowGaps, maxRow])
-
-  function seatClass(seat) {
-    if (!seat) return 'seat-cell empty'
-    const status = seat.availability_status
-    if (status === 'AVAILABLE') return 'seat-cell available'
-    if (status === 'BOOKED') return 'seat-cell booked'
-    if (status === 'LOCKED' || status === 'LOCKED_BY_YOU') return 'seat-cell locked'
-    if (status === 'INACTIVE') return 'seat-cell inactive'
-    return 'seat-cell unavailable'
-  }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [maxCol, vGaps.length])
 
   if (loading) return <div className="dash-loading">Loading show details...</div>
   if (error && !summary) return <div className="dash-error"><p>{error}</p><button className="btn-secondary" onClick={() => onNavigate('shows')}>Back to Shows</button></div>
@@ -148,7 +144,7 @@ export default function ShowDetailsPage({ showId, onNavigate }) {
         </>
       )}
 
-      <section className="panel">
+      <section className="panel asw-card asw-preview-map show-seat-status" aria-label="Seat Status">
         <div className="panel-head">
           <h2>Seat Status</h2>
           <span className="muted">Read-only view of seat availability for this show</span>
@@ -157,52 +153,71 @@ export default function ShowDetailsPage({ showId, onNavigate }) {
         {!seatLayout ? (
           <p className="muted">Seat layout unavailable.</p>
         ) : (
-          <>
-            <div className="seat-legend" style={{ marginBottom: 12 }}>
-              <span className="legend-item"><i className="seat-swatch available" aria-hidden="true" /> Available</span>
-              <span className="legend-item"><i className="seat-swatch booked" aria-hidden="true" /> Booked</span>
-              <span className="legend-item"><i className="seat-swatch locked" aria-hidden="true" /> Locked</span>
-              <span className="legend-item"><i className="seat-swatch unavailable" aria-hidden="true" /> Unavailable/Inactive</span>
-            </div>
-
-            <div className="seat-map-scroll">
-              <div className="seat-map-grid">
-                <div className="seat-map-track-row">
-                  <div className="seat-track-cell">
-                    <div className="col-label-cell row-label-cell" />
-                    {cols.map((c) => (
-                      <div key={`col-${c}`} className="col-label-cell">{columnLabels[c - 1] ?? c}</div>
+          <div className="asw asw-show-seatmap">
+            <div className="asw-stage">
+              <div className="asw-stage-scroll" ref={mapRef}>
+                <div className="asw-grid" style={gridVars(seatSize)} role="img" aria-label={`Seat map for ${summary?.screen_name || 'screen'}: ${maxRow} rows, ${maxCol} columns`}>
+                  <div className="seat-row asw-colhead" style={{ gridTemplateColumns: template }}>
+                    <span />
+                    {Array.from({ length: maxCol }, (_, c) => (
+                      <Fragment key={c}>
+                        <span className="asw-colnum">{columnLabels[c] ?? (c + 1)}</span>
+                        {vGapSet.has(c) && <span className="seat-gap" />}
+                      </Fragment>
                     ))}
                   </div>
-                </div>
 
-                {seatRows.map(({ r, empty }) => (
-                  <div key={`row-wrap-${r}`} className="seat-map-row-wrap">
-                    <div className="seat-map-track-row">
-                      <div className="seat-track-cell">
-                        <div className="row-label-cell">{rowLabels[r - 1] || `R${r}`}</div>
-                        {cols.map((c) => {
-                          const seat = seatsByPos.get(`${r}:${c}`)
+                  {Array.from({ length: maxRow }, (_, r) => (
+                    <Fragment key={r}>
+                      <div className="seat-row" style={{ gridTemplateColumns: template }}>
+                        <div className="row-label">{rowLabels[r] || rowLabel(r)}</div>
+                        {Array.from({ length: maxCol }, (_, c) => {
+                          const seat = seatMap.get(seatKey(r, c))
+                          const status = seat ? seatStatusClass(seat) : ''
+                          const catColor = seat ? (seat.category_color || colorOf(seat.category_name)) : null
                           return (
-                            <button
-                              key={`seat-${r}-${c}`}
-                              type="button"
-                              className={empty ? 'seat-cell empty' : seatClass(seat)}
-                              disabled
-                              title={seat ? `${seat.seat_name} • ${seat.category_name || 'Standard'} • ${money(seat.category_price)} • ${seat.availability_status}` : ''}
-                            >
-                              {!empty && seat ? (seat.seat_name || '') : ''}
-                            </button>
+                            <Fragment key={c}>
+                              {!seat
+                                ? <div className="seat-placeholder" />
+                                : (
+                                  <div
+                                    className={`seat seat-static ${status} ${!seat.is_active ? 'seat-unavailable' : ''}`}
+                                    style={seat.is_active && seat.availability_status === 'AVAILABLE' ? { background: catColor, borderColor: catColor } : undefined}
+                                    title={`${seat.seat_name}${seat.category_name ? ` • ${seat.category_name}` : ''} • ${money(seat.category_price)} • ${seat.availability_status}`}
+                                  >
+                                    {seat.seat_name}
+                                  </div>
+                                )}
+                              {vGapSet.has(c) && <span className="seat-gap" />}
+                            </Fragment>
                           )
                         })}
                       </div>
-                    </div>
-                    {rowAisles.has(r) && <div className="aisle-row-gap" aria-hidden="true" />}
+                      {hGapSet.has(r) && r < maxRow - 1 && <div className="asw-hgap" />}
+                    </Fragment>
+                  ))}
+
+                  <div className="asw-screen asw-screen-bottom" aria-label="Movie screen position">
+                    <div className="asw-screen-curve" />
+                    <div className="asw-screen-label">MOVIE SCREEN</div>
+                    <div className="screen-caption">All seats face this way</div>
                   </div>
-                ))}
+                </div>
               </div>
             </div>
-          </>
+
+            <div className="seat-legend asw-legend" aria-label="Legend" style={{ marginTop: 12 }}>
+              <span className="legend-item"><span className="legend-dot" style={{ background: '#94A3B8' }} /> Booked</span>
+              <span className="legend-item"><span className="legend-dot" style={{ background: '#F59E0B' }} /> Locked</span>
+              <span className="legend-item"><span className="legend-dot dot-unavailable" /> Unavailable/Inactive</span>
+              {categories.map((cat) => (
+                <span className="legend-item" key={cat.category_name}>
+                  <span className="legend-dot" style={{ background: cat.color }} />
+                  {cat.category_name}
+                </span>
+              ))}
+            </div>
+          </div>
         )}
       </section>
     </div>

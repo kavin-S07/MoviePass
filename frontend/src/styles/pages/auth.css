@@ -1,0 +1,88 @@
+/* Auth layout (login/signup/notice) */
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: var(--bg-main);
+}
+
+.auth-layout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 70% at 12% 10%, rgba(225,63,243,.18), transparent 50%),
+    radial-gradient(ellipse 60% 55% at 90% 15%, rgba(100,68,228,.14), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 60% 95%, rgba(225,63,243,.10), transparent 50%);
+}
+
+.card {
+  background: var(--bg-card);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 16px 40px rgba(15,15,22,.10);
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  color: var(--text-primary);
+}
+.loading-card { max-width: 320px; }
+
+.logo-img {
+  width: 220px;
+  max-width: 100%;
+  display: block;
+  margin: -6px auto 12px;
+  border-radius: var(--radius-lg);
+}
+
+.card h1 { font-size: 22px; margin: 0 0 8px; color: var(--text-primary); }
+.card p { color: var(--text-secondary); }
+.card input, .card select, .card textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: border-color var(--transition);
+}
+.card input::placeholder, .card textarea::placeholder { color: var(--text-muted); }
+.card input:focus, .card select:focus, .card textarea:focus {
+  border-color: var(--brand-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(100,68,228,.12);
+}
+.card button {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--brand-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+.card button:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+  box-shadow: 0 4px 16px rgba(100,68,228,.25);
+}
+.card button:disabled { background: #E5E7EB; color: var(--text-muted); cursor: not-allowed; }
+
+.error { color: var(--error); font-size: 14px; }
+.switch { font-size: 14px; margin-top: 14px; color: var(--text-secondary); }
+.switch button, .switch a { color: var(--brand-primary); }
+.divider { display:flex; align-items:center; gap:10px; margin:16px 0 12px; color: var(--text-muted); font-size:11px; letter-spacing:.06em; }
+.divider::before, .divider::after { content:""; flex:1; height:1px; background: var(--border-color); }
+.social-row { display:flex; justify-content:center; gap:14px; }
+.card .social-btn { width:52px; height:44px; padding:0; display:flex; align-items:center; justify-content:center; border:1px solid var(--border-color); border-radius: 999px; background: var(--bg-secondary); cursor:pointer; color: var(--text-primary); transition: border-color var(--transition), background var(--transition); }
+.card .social-btn:hover { border-color: var(--brand-accent); background: rgba(225,63,243,.06); }
+

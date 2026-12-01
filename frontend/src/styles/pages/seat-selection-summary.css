@@ -1,0 +1,27 @@
+/* ---------- Seat page: total bar + booking summary popup ---------- */
+.seat-row-spacer { height: 18px; }
+.seat-total-bar { position: static; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; background: var(--bg-card); border:1px solid var(--border-color); border-radius: var(--radius-md); padding:12px 16px; margin-bottom:14px; box-shadow: var(--shadow-md); }
+.seat-total-info { display:flex; flex-direction:column; }
+.seat-total-label { font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color: var(--text-muted); font-weight:700; }
+.seat-total-amount { font-size:1.4rem; color: var(--brand-primary); line-height:1.2; }
+.seat-total-seats { display:flex; flex-direction:column; flex:1; min-width:140px; color: var(--text-primary); font-weight:600; }
+.seat-total-seats small { color: var(--text-muted); font-weight:400; }
+.seat-total-seats .seat-total-lock { color: var(--success); font-weight:600; }
+.seat-total-actions { display:flex; gap:8px; }
+@media (max-width: 1100px) { .seat-total-bar { position: static; top: auto; } }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; display:flex; align-items:center; justify-content:center; padding:16px; background: rgba(15,15,22,.5); backdrop-filter: blur(3px); }
+.modal-card { width:100%; max-width:520px; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box; background: var(--bg-card); border:1px solid var(--border-color); border-radius: 20px; padding:18px; box-shadow: var(--shadow-lg); }
+.modal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.modal-head h2 { margin:0; color: var(--text-primary); }
+.modal-close { width:34px; height:34px; border-radius:50%; border:1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size:1.3rem; line-height:1; cursor:pointer; }
+.modal-close:hover:not(:disabled) { background: var(--bg-elevated); }
+.modal-body { flex:1 1 auto; min-height:0; overflow-y:auto; padding-right:2px; }
+.modal-footer { flex:0 0 auto; padding-top:12px; margin-top:10px; border-top:1px solid var(--border-color); }
+.modal-footer .muted-note { margin:8px 0 0; font-size:.78rem; }
+.modal-head { flex:0 0 auto; }
+.modal-actions { display:flex; gap:8px; margin-top:0; }
+.modal-actions button { flex:1; }
+@media (max-width: 520px) { .modal-actions { flex-direction:column; } }
+
+

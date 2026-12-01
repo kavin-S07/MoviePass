@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from Modules.Auth import Repository
 from Modules.Auth.Dependencies import ACCESS_COOKIE_NAME
 from config.Jwt import (
+    ACCESS_TOKEN_EXPIRY,
     REFRESH_TOKEN_EXPIRY,
     create_access_token,
     create_refresh_token,
@@ -159,6 +160,7 @@ def set_access_cookie(response: Response, access_token: str):
         secure=refresh_cookie_secure(),
         samesite="lax",
         path="/",
+        max_age=expiry_seconds(ACCESS_TOKEN_EXPIRY),
     )
 
 

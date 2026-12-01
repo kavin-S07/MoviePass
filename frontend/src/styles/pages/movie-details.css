@@ -1,0 +1,87 @@
+/* Details */
+.movie-details-page { color: var(--text-primary); }
+.details-hero { display:grid; grid-template-columns: 280px 1fr; gap:20px; background: var(--bg-card); border:1px solid var(--border-color); border-radius:20px; padding:16px; box-shadow: var(--shadow-md); }
+.details-info h1 { margin:8px 0; color: var(--text-primary); }
+.details-badges { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.details-grid { margin-top:14px; display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,160px), 1fr)); gap:10px; }
+.details-grid div { background: var(--bg-secondary); border:1px solid var(--border-color); border-radius: var(--radius-md); padding:10px; }
+.details-grid p { margin:4px 0 0; color: var(--text-secondary); }
+.details-synopsis-intro { color: var(--text-secondary); margin:6px 0 0; line-height:1.55; }
+
+/* Details: full synopsis, cast & crew, and showtimes */
+.details-synopsis { margin-top:8px; background: var(--bg-card); border:1px solid var(--border-color); border-radius:20px; padding:16px; box-shadow: var(--shadow-sm); }
+.details-synopsis h2 { margin-top:0; color: var(--text-primary); }
+.details-synopsis p { color: var(--text-secondary); white-space: pre-wrap; }
+.details-cast { margin-top:16px; background: var(--bg-card); border:1px solid var(--border-color); border-radius:20px; padding:16px; box-shadow: var(--shadow-sm); }
+.details-cast h2 { margin-top:0; color: var(--text-primary); }
+.cast-names { color: var(--text-secondary); margin:6px 0 0; white-space: pre-wrap; }
+/* Booking Details: confirmation, info cards, ticket, actions (scoped to avoid clashing with MovieDetailsPage) */
+.booking-details-page { max-width: 1080px; margin: 0 auto; }
+.booking-details-page .details-confirmation {
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  background: linear-gradient(135deg, rgba(225,63,243,.10), rgba(100,68,228,.06) 60%, var(--bg-card) 70%);
+  border:1px solid var(--border-color); border-left:6px solid var(--brand-accent);
+  border-radius:20px; padding:22px 26px; margin-bottom:20px; box-shadow: var(--shadow-md);
+}
+.booking-details-page .details-confirmation-icon {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:52px; height:52px; flex:0 0 52px; border-radius:16px;
+  background: var(--brand-gradient); color:#fff; box-shadow: 0 4px 14px rgba(225,63,243,.35);
+}
+.booking-details-page .details-confirmation-body { min-width:0; flex:1 1 320px; }
+.booking-details-page .details-confirmation-title { margin:0 0 4px; color: var(--text-primary); font-size:1.5rem; font-weight:800; }
+.booking-details-page .details-confirmation-msg { margin:0 0 8px; color: var(--text-secondary); }
+.booking-details-page .details-confirmation-badges { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.booking-details-page .details-confirmation-pill { white-space:nowrap; }
+
+.booking-details-page .details-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px), 1fr)); gap:18px; align-items:start; }
+.booking-details-page .details-card {
+  background: var(--bg-card); border:1px solid var(--border-color); border-radius:16px;
+  padding:18px; height:100%; box-shadow: var(--shadow-sm);
+}
+.booking-details-page .details-card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.booking-details-page .details-card-head h2 { margin:0; color: var(--text-primary); font-size:1.05rem; font-weight:700; }
+.booking-details-page .details-info-list { display:flex; flex-direction:column; gap:10px; }
+.booking-details-page .details-info-item { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px solid var(--border-color); }
+.booking-details-page .details-info-item:last-child { border-bottom:none; }
+.booking-details-page .details-info-item span { color: var(--text-secondary); font-size:.85rem; }
+.booking-details-page .details-info-item strong { color: var(--text-primary); font-size:.95rem; text-align:right; word-break:break-word; }
+.booking-details-page .details-info-item-total strong { color: var(--brand-primary); font-size:1.15rem; }
+.booking-details-page .movie-info-text { min-width:0; }
+.booking-details-page .movie-info-name { margin:4px 0 10px; color: var(--text-primary); font-size:1.1rem; font-weight:700; word-break:break-word; }
+.booking-details-page .details-qr-wrap { margin-top:14px; display:flex; justify-content:center; }
+.booking-details-page .details-qr-empty { text-align:center; color: var(--text-muted); padding:8px 0; font-size:.9rem; }
+.booking-details-page .details-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px; }
+.booking-details-page .details-actions > button { flex:1 1 160px; justify-content:center; }
+.booking-details-page .details-status { text-transform:uppercase; font-size:.75rem; font-weight:700; }
+.booking-details-page .details-status-success { color:#16A34A; }
+.booking-details-page .details-status-warn { color:#D97706; }
+.booking-details-page .details-status-danger { color:#DC2626; }
+.booking-details-page .details-status-neutral { color: var(--text-muted); }
+
+/* Mobile: single column */
+@media (max-width: 900px) {
+  .booking-details-page .details-confirmation { padding:18px; }
+  .booking-details-page .details-confirmation-title { font-size:1.25rem; }
+  .booking-details-page .details-card { padding:16px; }
+  .booking-details-page .details-actions { flex-direction: column; }
+  .booking-details-page .details-actions > button { width:100%; }
+}
+
+.details-shows { margin-top:16px; }
+.details-shows h2 { color: var(--text-primary); }
+.shows-theatre { background: var(--bg-card); border:1px solid var(--border-color); border-radius: var(--radius-lg); padding:14px; margin-bottom:14px; box-shadow: var(--shadow-sm); }
+.shows-theatre-header { margin-bottom:10px; }
+.shows-theatre-header h3 { margin:0 0 4px; color: var(--text-primary); }
+.shows-address { margin:0; color: var(--text-secondary); font-size:.9rem; }
+.shows-list { display:flex; flex-direction:column; gap:8px; }
+.shows-showtime { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; padding:10px 12px; border:1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); cursor:pointer; transition: all var(--transition); }
+.shows-showtime:hover:not(:disabled) { border-color: var(--brand-primary); box-shadow: 0 0 0 3px rgba(100,68,228,.10); }
+.shows-date { color: var(--text-primary); font-weight:700; font-size:.9rem; }
+.shows-time { color: var(--text-primary); font-weight:600; }
+.shows-sub { color: var(--text-secondary); font-size:.78rem; }
+.shows-price { color: var(--brand-primary); font-weight:700; margin-left:auto; }
+.shows-status { color: var(--text-secondary); font-size:.78rem; }
+.shows-showtime.unavailable { opacity:.6; cursor:not-allowed; }
+.shows-showtime.unavailable:hover { box-shadow: none; }
+

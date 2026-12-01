@@ -1,0 +1,90 @@
+/* ============ Admin dashboard extensions ============ */
+.inline-success, .inline-error {
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+}
+.inline-success { background: #ecfdf3; color: #166534; border: 1px solid #bbf7d0; }
+.inline-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+.table-wrap { overflow-x: auto; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.data-table th, .data-table td {
+  text-align: left;
+  padding: 0.75rem 0.625rem;
+  border-bottom: 1px solid #ececec;
+  vertical-align: top;
+}
+.data-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+}
+.table-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn-small {
+  width: auto;
+  padding: 0.4375rem 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--brand-primary);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.8125rem;
+}
+.btn-small.danger { background: #1f1f1f; }
+.btn-small:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.filters-row {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.875rem;
+}
+.filters-row input, .filters-row select {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  min-width: 0;
+  flex: 1 1 11.25rem;
+  font-size: 0.875rem;
+}
+.filters-row button { width: auto; }
+
+.pagination-row {
+  margin-top: 0.875rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.admin-form-grid input, .admin-form-grid textarea, .admin-form-grid select {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  font-size: 0.875rem;
+}
+.admin-form-grid .span-2 { grid-column: span 2; }
+.small-text { font-size: 0.75rem; margin-top: 0.125rem; }
+.simple-list { margin: 0.5rem 0 0; padding-left: 1.125rem; }
+.simple-list li { margin: 0.25rem 0; }
+
+@media (max-width: 603px) {
+  .admin-form-grid { grid-template-columns: 1fr; }
+  .admin-form-grid .span-2 { grid-column: span 1; }
+}
+

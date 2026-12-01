@@ -1,0 +1,18 @@
+/* ============ Theatre Owner Dashboard ============ */
+
+.owner-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: Arial, sans-serif;
+  z-index: 10;
+}
+
+.owner-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1.75rem 3rem;
+}
+

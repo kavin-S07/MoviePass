@@ -1,0 +1,13 @@
+/* Global cinematic base */
+.booker-app, .auth-layout {
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+/* Prevent accidental horizontal overflow */
+.booker-app, .booker-main, .page-container, .top-navbar, .auth-layout {
+  max-width: 100%;
+}
+.booker-main, .page-container { overflow-x: clip; }
+button, .nav-link, .icon-btn, .dt-btn, .btn-primary, .btn-secondary { max-width: 100%; }
+

@@ -1,0 +1,22 @@
+/* MoviePass Booker - aggregated styles (order preserved) */
+@import './global/base.css';
+@import './pages/auth.css';
+@import './layout/navbar.css';
+@import './pages/home.css';
+@import './components/movie-card.css';
+@import './components/buttons.css';
+@import './pages/movies.css';
+@import './pages/movie-details.css';
+@import './pages/profile.css';
+@import './pages/show-selection.css';
+@import './pages/seat-selection.css';
+@import './pages/checkout.css';
+@import './pages/bookings.css';
+@import './pages/profile-sessions.css';
+@import './pages/bookings-ticket-cards.css';
+@import './pages/seat-selection-summary.css';
+@import './pages/notifications.css';
+@import './global/responsive.css';
+@import './pages/seat-selection-lock-popup.css';
+@import './pages/seat-selection-timer.css';
+@import './pages/seat-selection-leave-payment.css';

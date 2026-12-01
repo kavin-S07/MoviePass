@@ -2,6 +2,15 @@ export const API = 'http://localhost:8001'
 
 let accessToken = ''
 let refreshPromise = null
+
+class AuthError extends Error {
+  constructor(message, { status = null, network = false } = {}) {
+    super(message)
+    this.name = 'AuthError'
+    this.status = status
+    this.network = network
+  }
+}
 let onAuthFailure = null
 
 export function setAccessToken(token) {
@@ -149,14 +158,14 @@ export function refreshAccessToken() {
         },
       })
     } catch {
-      throw new Error('Unable to connect to the server. Please check your internet connection.')
+      throw new AuthError('Unable to connect to the server. Please check your internet connection.', { network: true })
     }
 
     const data = await parseResponse(res)
 
     if (!res.ok || !data?.access_token) {
 
-      throw new Error(getApiErrorMessage(res, data) || 'Session expired')
+      throw new AuthError(getApiErrorMessage(res, data) || 'Session expired', { status: res.status })
     }
 
     setAccessToken(data.access_token)
@@ -195,7 +204,7 @@ export async function apiFetch(path, options = {}) {
 
   const { method = 'GET', body, token, retry = true } = options
 
-  const effectiveToken = token !== undefined ? token : accessToken
+  const effectiveToken = accessToken || token || ''
   const url = buildUrl(path)
 
   let res
@@ -226,8 +235,11 @@ export async function apiFetch(path, options = {}) {
 
     } catch (err) {
 
-      clearAccessToken()
-      if (onAuthFailure) onAuthFailure()
+      // Temporary network failures should not log the user out.
+      if (!err || err.network !== true) {
+        clearAccessToken()
+        if (onAuthFailure) onAuthFailure()
+      }
 
       throw err instanceof Error ? err : new Error(getApiErrorMessage(res, data))
     }

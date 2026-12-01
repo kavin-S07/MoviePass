@@ -1,0 +1,41 @@
+/* Stage 3: show selection */
+.show-selection-page { color: var(--text-primary); }
+.show-selection-header h1 { margin-bottom: 4px; }
+.selection-panel { background: var(--bg-card); border:1px solid var(--border-color); border-radius: var(--radius-lg); padding:14px; margin-bottom:14px; box-shadow: var(--shadow-sm); }
+.selection-panel-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+.selection-panel-top h2 { margin:0; color: var(--text-primary); font-size:1.1rem; }
+.muted-inline { margin:0; color: var(--text-secondary); }
+.date-strip { display:flex; gap:10px; overflow-x:auto; padding-bottom:4px; }
+.date-pill { min-width: 150px; text-align:left; border:1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); border-radius: var(--radius-lg); padding:10px; cursor:pointer; transition: all var(--transition); }
+.date-pill.active { border-color: var(--brand-primary); background: rgba(100,68,228,.10); color: var(--brand-primary); }
+.date-pill.disabled { opacity:.5; cursor:not-allowed; }
+.date-label { display:block; font-weight:700; color: var(--text-primary); }
+.date-sub { display:block; font-size:.85rem; color: var(--text-secondary); margin-top:2px; }
+.theatre-filters-row { display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; }
+.theatre-filters-left, .theatre-filters-right { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.theatre-filters-left input, .theatre-filters-right select { padding:9px 10px; border-radius: var(--radius-md); border:1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); }
+.theatre-filters-left input { min-width: 0; flex: 1 1 220px; }
+.theatre-list { display:flex; flex-direction:column; gap:14px; }
+.theatre-card { background: var(--bg-card); border:1px solid var(--border-color); border-radius: var(--radius-lg); padding:14px; box-shadow: var(--shadow-sm); }
+.theatre-card-header { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; margin-bottom:10px; }
+.theatre-card-header h3 { margin:0 0 4px; color: var(--text-primary); }
+.theatre-address, .theatre-meta { margin:2px 0; color: var(--text-secondary); }
+.theatre-count-badge { background: rgba(22,163,74,.10); color:#16A34A; border:1px solid rgba(22,163,74,.25); border-radius:999px; padding:6px 10px; font-size:.85rem; font-weight:700; white-space:nowrap; }
+.showtimes-wrap { display:flex; flex-wrap:wrap; gap:10px; margin: 8px 0 10px; }
+.showtime-chip { min-width: 170px; text-align:left; border-radius: var(--radius-lg); padding:10px; border:1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); cursor:pointer; transition: all var(--transition); box-shadow: var(--shadow-sm); }
+.showtime-chip .showtime-time { display:block; font-weight:700; color: var(--text-primary); }
+.showtime-chip .showtime-sub { display:block; font-size:.8rem; color: var(--text-secondary); margin-top:2px; }
+.showtime-chip.available { border-color: rgba(22,163,74,.4); background: rgba(22,163,74,.06); }
+.showtime-chip.unavailable { border-color: #D1D5DB; opacity:.75; cursor:not-allowed; }
+.showtime-chip.cancelled { border-color: rgba(220,38,38,.4); opacity:.8; cursor:not-allowed; }
+.showtime-chip.selected { outline: 2px solid var(--brand-primary); outline-offset: 1px; border-color: var(--brand-primary); background: rgba(100,68,228,.10); box-shadow: 0 0 0 3px rgba(100,68,228,.15); }
+.show-legend-row { display:flex; gap:14px; flex-wrap:wrap; color: var(--text-secondary); font-size:.85rem; }
+.legend-item { display:inline-flex; align-items:center; gap:6px; }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+.dot.available { background: var(--success); }
+.dot.unavailable { background: #9CA3AF; }
+.dot.cancelled { background: var(--error); }
+.selection-summary-bar { position: sticky; bottom: 8px; margin-top: 14px; background: var(--bg-card); border:1px solid var(--border-color); border-radius: var(--radius-lg); padding:12px; display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; box-shadow: var(--shadow-md); }
+.selection-summary-actions { display:flex; gap:8px; flex-wrap:wrap; }
+
+

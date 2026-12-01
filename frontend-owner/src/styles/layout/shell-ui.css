@@ -1,0 +1,42 @@
+/* ==========================================================================
+   MoviePass owner/admin UI refresh
+   Shell (sidebar + navbar), dashboard and screens page.
+   Loaded after App.css, uses new class prefixes so nothing old is overridden:
+   app-*  shell      sb-*  sidebar     nb-*  navbar
+   dx-*   dashboard  scr-* screens page
+   ========================================================================== */
+
+/* ---------- Shell ---------- */
+
+.app-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+.app-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1.75rem 3.5rem;
+  scroll-behavior: smooth;
+}
+
+.dx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+

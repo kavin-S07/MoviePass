@@ -1,0 +1,7 @@
+/* MoviePass Owner - aggregated UI styles (order preserved) */
+@import './layout/shell-ui.css';
+@import './layout/sidebar-ui.css';
+@import './layout/navbar-ui.css';
+@import './pages/dashboard-ui.css';
+@import './pages/screens-ui.css';
+@import './global/responsive-ui.css';

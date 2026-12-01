@@ -1,0 +1,97 @@
+/* ===== District-inspired theme polish ===== */
+body { background: var(--bg-main) !important; color: var(--text-primary) !important; }
+
+.top-navbar {
+  background: rgba(255,255,255,0.96) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  box-shadow: 0 0.25rem 1.25rem rgba(100,68,228,0.08) !important;
+  backdrop-filter: blur(0.75rem);
+}
+.top-navbar::after {
+  background: linear-gradient(90deg, transparent 0%, var(--primary-pink) 20%, var(--primary-purple) 50%, var(--primary-pink) 80%, transparent 100%) !important;
+  opacity: .9 !important;
+}
+.brand-btn:hover { filter: drop-shadow(0 0.25rem 0.875rem rgba(100,68,228,.35)) !important; }
+.nav-link { color: var(--text-secondary) !important; }
+.nav-link:hover { background: var(--light-purple-bg) !important; color: var(--primary-purple) !important; }
+.nav-link.active {
+  background: var(--brand-gradient-soft) !important;
+  border-color: rgba(100,68,228,.25) !important;
+  color: var(--primary-purple) !important;
+  box-shadow: none !important;
+}
+.nav-search { background: var(--light-bg) !important; border-color: var(--border-color) !important; }
+.nav-search:focus-within { border-color: var(--primary-purple) !important; box-shadow: 0 0 0 0.1875rem rgba(100,68,228,.12) !important; }
+.nav-search input { color: var(--text-primary) !important; background: transparent !important; }
+.nav-search button, .btn-primary, .card button, .auth-layout .card button {
+  background: var(--brand-gradient) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: 0 0.5rem 1.25rem rgba(100,68,228,.22);
+}
+.nav-search button:hover, .btn-primary:hover:not(:disabled), .card button:hover:not(:disabled), .auth-layout .card button:hover:not(:disabled) {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+.btn-secondary, .btn-small, .icon-btn, .profile-btn, .city-select, .card .social-btn {
+  background: #fff !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+.btn-secondary:hover:not(:disabled), .btn-small:hover:not(:disabled), .icon-btn:hover, .profile-btn:hover, .city-select:hover, .card .social-btn:hover {
+  background: var(--light-purple-bg) !important;
+  border-color: rgba(100,68,228,.25) !important;
+  color: var(--primary-purple) !important;
+}
+.card, .panel, .summary-card, .theatre-card, .movie-card, .show-card, .screen-card, .booking-card, .profile-card-panel, .selection-panel, .filters-panel, .details-hero, .details-description, .seat-map-panel, .booking-summary-panel, .checkout-card, .result-card {
+  background: #fff !important;
+  border-color: var(--border-color) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.movie-card:hover, .theatre-card:hover, .show-card:hover, .screen-card:hover {
+  box-shadow: var(--shadow-md) !important;
+  border-color: rgba(100,68,228,.25) !important;
+}
+.auth-layout {
+  background: radial-gradient(ellipse at top, rgba(100,68,228,.08) 0%, var(--light-bg) 55%), var(--light-bg) !important;
+}
+.hero-bg::after {
+  background: linear-gradient(90deg, rgba(247,247,247,.96) 0%, rgba(247,247,247,.72) 45%, rgba(247,247,247,.88) 100%) !important;
+}
+.hero-section { border-color: var(--border-color) !important; box-shadow: var(--shadow-md) !important; }
+.status-badge.badge-book, .theatre-count-badge { background: rgba(100,68,228,.1) !important; color: var(--primary-purple) !important; border-color: rgba(100,68,228,.2) !important; }
+.status-badge.badge-soon { background: rgba(225,63,243,.1) !important; color: #B832C7 !important; border-color: rgba(225,63,243,.2) !important; }
+.status-badge.badge-released { background: rgba(110,82,250,.1) !important; color: var(--theme-purple) !important; border-color: rgba(110,82,250,.2) !important; }
+.filter-chip { background: rgba(100,68,228,.08) !important; color: var(--primary-purple) !important; border-color: rgba(100,68,228,.2) !important; }
+.date-pill.active, .showtime-chip.selected { border-color: var(--primary-purple) !important; background: rgba(100,68,228,.08) !important; }
+.showtime-chip.available { border-color: rgba(100,68,228,.35) !important; }
+.summary-row.total strong, .seat-total-amount, .switch a, .link-button, .btn-link { color: var(--primary-purple) !important; }
+.profile-dropdown { background: #fff !important; border-color: var(--border-color) !important; box-shadow: var(--shadow-lg) !important; }
+.profile-dropdown button:hover { background: var(--light-purple-bg) !important; color: var(--primary-purple) !important; }
+.empty-state { background: #fff !important; border-color: rgba(100,68,228,.25) !important; color: var(--text-secondary) !important; }
+input, select, textarea { background: #fff !important; color: var(--text-primary) !important; border-color: var(--border-color) !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--primary-purple) !important; box-shadow: 0 0 0 0.1875rem rgba(100,68,228,.12) !important; }
+.sidebar { background: #fff !important; border-right: 1px solid var(--border-color) !important; box-shadow: 0.25rem 0 1.5rem rgba(100,68,228,.04) !important; }
+.sidebar-item.active { background: var(--brand-gradient-soft) !important; color: var(--primary-purple) !important; border: 1px solid rgba(100,68,228,.2) !important; }
+.sidebar-item:hover { background: var(--light-purple-bg) !important; color: var(--primary-purple) !important; }
+.sidebar-logout:hover { background: rgba(225,63,243,.08) !important; color: var(--primary-pink) !important; }
+.summary-card { border-left-color: var(--primary-purple) !important; }
+.tone-red { border-left-color: var(--primary-pink) !important; }
+.tone-red::after { background: var(--primary-pink) !important; }
+.tone-blue { border-left-color: var(--primary-purple) !important; }
+.tone-blue::after { background: var(--primary-purple) !important; }
+.tone-violet { border-left-color: var(--theme-purple) !important; }
+.tone-violet::after { background: var(--theme-purple) !important; }
+.modal-backdrop, .scr-overlay { background: rgba(19,19,22,.45) !important; }
+.modal-card, .scr-modal { background: #fff !important; border-color: var(--border-color) !important; box-shadow: var(--shadow-lg) !important; }
+.table-wrap, table, th, td { border-color: var(--border-color) !important; }
+th { background: var(--light-purple-bg) !important; color: var(--text-secondary) !important; }
+.notif-tab.active { background: var(--brand-gradient) !important; color: #fff !important; }
+.notif-card.unread { background: linear-gradient(90deg, rgba(100,68,228,.08), #fff 45%) !important; border-color: rgba(100,68,228,.25) !important; box-shadow: inset 0.1875rem 0 0 var(--primary-purple) !important; }
+.error-state-box { background: rgba(220,38,38,.06) !important; color: var(--error) !important; border-color: rgba(220,38,38,.2) !important; }
+
+@media (max-width: 536px) {
+  .top-navbar { padding: 0.625rem 0.875rem !important; }
+  .booker-main { padding: 0.875rem !important; }
+}
+

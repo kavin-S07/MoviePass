@@ -1,0 +1,49 @@
+/* ---------- Notifications page ---------- */
+.notif-header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+.notif-header h1 { margin:0 0 4px; }
+.notif-header p { margin:0; color: var(--text-secondary); }
+.notif-header-actions { display:flex; gap:8px; }
+.notif-tabs { display:inline-flex; gap:6px; background: var(--bg-secondary); border:1px solid var(--border-color); border-radius:999px; padding:4px; margin-bottom:20px; }
+.notif-tab { border:none; background:transparent; color: var(--text-secondary); font-weight:600; padding:8px 16px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition: background var(--transition), color var(--transition); }
+.notif-tab:hover:not(.active) { color: var(--text-primary); background: var(--bg-elevated); }
+.notif-tab.active { background: var(--brand-gradient); color:#fff; }
+.notif-count { min-width:22px; padding:1px 7px; border-radius:999px; background: rgba(100,68,228,.14); font-size:.75rem; text-align:center; }
+.notif-group { margin-bottom:22px; }
+.notif-group-title { margin:0 0 10px; font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color: var(--text-muted); }
+.notif-list { display:flex; flex-direction:column; gap:10px; }
+.notif-card { display:flex; align-items:flex-start; gap:14px; padding:14px 16px; background: var(--bg-card); border:1px solid var(--border-color); border-radius: var(--radius-lg); transition: border-color var(--transition), box-shadow var(--transition); box-shadow: var(--shadow-sm); }
+.notif-card:hover { border-color: rgba(100,68,228,.3); box-shadow: var(--shadow-md); }
+.notif-card.unread { background: linear-gradient(90deg, rgba(225,63,243,.08), var(--bg-card) 45%); border-color: rgba(225,63,243,.35); box-shadow: inset 3px 0 0 var(--brand-accent); }
+.notif-card.read { opacity:.85; }
+.notif-icon { width:44px; height:44px; flex:0 0 44px; display:flex; align-items:center; justify-content:center; border-radius:12px; font-size:1.3rem; }
+.notif-icon.tone-success { background: rgba(22,163,74,.14); }
+.notif-icon.tone-danger  { background: rgba(220,38,38,.14); }
+.notif-icon.tone-warning { background: rgba(217,119,6,.16); }
+.notif-icon.tone-info    { background: rgba(100,68,228,.14); }
+.notif-body { flex:1; min-width:0; }
+.notif-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.notif-title { display:inline-flex; align-items:center; gap:8px; color: var(--text-primary); font-size:1rem; }
+.notif-dot { width:9px; height:9px; border-radius:50%; background: var(--brand-primary); box-shadow: 0 0 0 3px rgba(225,63,243,.22); flex:0 0 auto; }
+.notif-time { color: var(--text-muted); font-size:.82rem; white-space:nowrap; }
+.notif-message { margin:6px 0 10px; color: var(--text-primary); line-height:1.45; word-break: break-word; }
+.notif-meta { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.notif-meta .notif-badge { position:static; padding:2px 10px; border-radius:999px; font-size:.74rem; font-weight:700; }
+.notif-badge.tone-success { color:#16A34A; background: rgba(22,163,74,.10); }
+.notif-badge.tone-danger  { color:#DC2626; background: rgba(220,38,38,.10); }
+.notif-badge.tone-warning { color:#D97706; background: rgba(217,119,6,.10); }
+.notif-badge.tone-info    { color:#6444E4; background: rgba(100,68,228,.10); }
+.notif-link { background:none; border:none; padding:0; color: var(--brand-primary); font-weight:600; font-size:.85rem; cursor:pointer; }
+.notif-link:hover { text-decoration: underline; }
+.notif-actions { flex:0 0 auto; align-self:center; }
+.notif-mark { background: var(--bg-card); border:1px solid var(--border-color); color: var(--text-primary); font-weight:600; padding:8px 14px; border-radius:999px; cursor:pointer; white-space:nowrap; box-shadow: var(--shadow-sm); }
+.notif-mark:hover { border-color: var(--brand-primary); }
+.notif-empty { display:flex; flex-direction:column; align-items:center; gap:8px; padding:40px 16px; }
+.notif-empty-icon { font-size:2rem; }
+@media (max-width: 600px) {
+  .notif-card { flex-wrap:wrap; }
+  .notif-actions { width:100%; padding-left:58px; }
+  .notif-top { flex-direction:column; align-items:flex-start; gap:2px; }
+  .notif-header-actions { width:100%; }
+  .notif-header-actions button { flex:1; }
+}
+

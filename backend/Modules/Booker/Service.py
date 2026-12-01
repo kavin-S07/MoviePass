@@ -184,7 +184,7 @@ def _haversine_km(lat1, lon1, lat2, lon2):
 def _build_available_dates(db: Session, movie_id: int, city: str | None, selected_date: date | None):
     today = date.today()
     tomorrow = today + timedelta(days=1)
-    rows = Repository.list_movie_available_dates(db, movie_id, city=city, days_ahead=14)
+    rows = Repository.list_movie_available_dates(db, movie_id, city=city, days_ahead=30)
     available_map = {r["date"]: r["show_count"] for r in rows}
 
     dates = []

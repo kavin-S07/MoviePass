@@ -39,7 +39,7 @@ import {
   verifyRazorpayPayment,
 } from './services/bookings'
 
-import './App.css'
+import './styles/app.css'
 
 function AuthLayout({ children }) {
   return <div className="auth-layout">{children}</div>

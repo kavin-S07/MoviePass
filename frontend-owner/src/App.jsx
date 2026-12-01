@@ -20,6 +20,7 @@ import ShowDetailsPage from './pages/ShowDetailsPage'
 import ProfilePage from './pages/ProfilePage'
 import AddScreenPage from './pages/AddScreenPage'
 import ScreensPage from './pages/ScreensPage'
+import ScreenPreviewPage from './pages/ScreenPreviewPage'
 import AdminOverviewPage from './pages/AdminOverviewPage'
 import AdminApprovalsPage from './pages/AdminApprovalsPage'
 import AdminUsersPage from './pages/AdminUsersPage'
@@ -27,8 +28,8 @@ import AdminTheatresPage from './pages/AdminTheatresPage'
 import AdminMoviesPage from './pages/AdminMoviesPage'
 import AdminShowsPage from './pages/AdminShowsPage'
 
-import './App.css'
-import './ui.css'
+import './styles/app.css'
+import './styles/ui.css'
 
 function parseNavFromPath(pathname, role) {
   const path = pathname.replace(/\/+$/, '') || '/'
@@ -47,6 +48,9 @@ function parseNavFromPath(pathname, role) {
   if (path === '/' || path === '/owner' || path === '/owner/dashboard') return { name: 'dashboard', theatreId: null }
   if (path === '/owner/theatres') return { name: 'theatres', theatreId: null }
   if (path === '/owner/screens') return { name: 'screens', theatreId: null }
+
+  match = path.match(/^\/owner\/screens\/([^/]+)$/)
+  if (match) return { name: 'screen-preview', theatreId: match[1] }
   if (path === '/owner/theatres/add') return { name: 'add-theatre', theatreId: null }
   if (path === '/owner/movies') return { name: 'movies', theatreId: null }
   if (path === '/owner/movies/add') return { name: 'add-movie', theatreId: null }
@@ -92,6 +96,7 @@ function pathForNav(name, theatreId = null, role) {
     case 'dashboard': return '/owner/dashboard'
     case 'theatres': return '/owner/theatres'
     case 'screens': return '/owner/screens'
+    case 'screen-preview': return `/owner/screens/${theatreId}`
     case 'add-theatre': return '/owner/theatres/add'
     case 'edit-theatre': return `/owner/theatres/${theatreId}/edit`
     case 'details': return `/owner/theatres/${theatreId}`
@@ -265,7 +270,7 @@ function Shell() {
 
   const activeTab = ['add-theatre', 'edit-theatre', 'details'].includes(nav.name)
     ? 'theatres'
-    : nav.name === 'add-screen'
+    : nav.name === 'add-screen' || nav.name === 'screen-preview'
       ? 'screens'
       : ['add-movie', 'edit-movie', 'movie-details'].includes(nav.name)
       ? 'movies'
@@ -325,6 +330,9 @@ function Shell() {
       )}
 
       {nav.name === 'screens' && <ScreensPage onNavigate={go} openPicker={Boolean(nav.picker)} />}
+      {nav.name === 'screen-preview' && (
+        <ScreenPreviewPage screenId={nav.theatreId} onNavigate={go} />
+      )}
       {nav.name === 'movies' && (
         <MoviesPage onNavigate={go} notice={movieNotice} onNoticeShown={() => setMovieNotice('')} />
       )}
@@ -360,6 +368,7 @@ function buildBreadcrumb(name, theatreId) {
     case 'edit-theatre': return 'Dashboard › Theatres › Edit Theatre'
     case 'details': return `Dashboard › Theatres › Theatre #${theatreId}`
     case 'screens': return 'Dashboard › Screens'
+    case 'screen-preview': return `Dashboard › Screens › Preview #${theatreId || ''}`.trim()
     case 'add-screen': return 'Dashboard › Screens › Add Screen'
     case 'movies': return 'Dashboard › Movies'
     case 'add-movie': return 'Dashboard › Movies › Add Movie'

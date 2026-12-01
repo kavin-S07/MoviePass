@@ -10,7 +10,7 @@ import {
 } from '../services/auth'
 import {
   clearAccessToken,
-  refreshAccessToken,
+  getAccessToken,
   setAccessToken,
   setAuthFailureHandler,
 } from '../services/api'
@@ -20,17 +20,6 @@ const AuthContext = createContext(null)
 export function useAuth() {
 
   return useContext(AuthContext)
-}
-
-async function tryRestoreSession() {
-
-  try {
-
-    return await refreshAccessToken()
-  } catch {
-
-    return ''
-  }
 }
 
 // kind: "booker" or "owner" - decides which signup endpoint is used.
@@ -99,15 +88,12 @@ export function AuthProvider({ children, kind }) {
           return
         }
 
-        const restoredToken = await tryRestoreSession()
-
-        if (!restoredToken || cancelled) return
-
-        const data = await fetchHome(restoredToken)
+        // Restore session: use existing access cookie first; apiFetch performs
+        // single-flight refresh only if /auth/home returns 401.
+        const data = await fetchHome()
 
         if (!cancelled) {
-          setAccessToken(restoredToken)
-          setToken(restoredToken)
+          setToken(getAccessToken())
           setUser(data.user)
         }
 

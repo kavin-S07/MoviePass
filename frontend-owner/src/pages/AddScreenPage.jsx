@@ -8,7 +8,7 @@ import ScreenInfoForm from './ScreenInfoForm'
 import SeatDesigner from './SeatDesigner'
 import ScreenPreview from './ScreenPreview'
 
-import './AddScreen.css'
+import '../styles/pages/add-screen.css'
 
 const STEPS = [
   { id: 'form', title: 'Screen Info', hint: 'Name, size & pricing' },

@@ -26,8 +26,8 @@ export const login = (values) =>
 export const logout = () =>
   apiFetch('/auth/logout', { method: 'POST', retry: false })
 
-export const fetchHome = () =>
-  apiFetch('/auth/home')
+export const fetchHome = (token) =>
+  apiFetch('/auth/home', { token })
 
 export const fetchPendingOwners = () =>
   apiFetch('/auth/admin/pending-owners')

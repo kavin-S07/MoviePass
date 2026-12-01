@@ -1,0 +1,201 @@
+/* =====================================================================
+   RESPONSIVE LAYER
+   Breakpoints: >=1100 desktop/laptop | 768-1099 tablet | <=767 mobile
+   Everything below is layout-only; colours, tokens and behaviour are untouched.
+   ===================================================================== */
+:root {
+  --tabbar-h: 62px;
+  --sticky-bottom: 8px;
+}
+
+/* ---- Global safety nets ---- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg, video { max-width: 100%; }
+h1, h2, h3, p, strong, span, label { overflow-wrap: anywhere; }
+.btn-primary, .btn-secondary, .btn-disabled, .btn-danger, .btn-outline { overflow-wrap: normal; }
+.booker-app { min-height: 100vh; min-height: 100dvh; }
+.booker-main { max-width: 1760px; margin-inline: auto; }
+
+/* Generic page header (was only flex on Movies/Profile; now consistent everywhere) */
+.page-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.page-header-row > div { min-width: 0; flex: 1 1 260px; }
+.page-header-row > button, .page-header-row > .result-count, .seat-page-actions-top { flex: 0 0 auto; }
+.page-header-row h1 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2rem); line-height: 1.2; }
+
+/* Key/value rows: long values wrap instead of overflowing */
+.summary-row > span { flex: 0 1 auto; max-width: 48%; }
+.summary-row > strong { flex: 1 1 0; min-width: 0; text-align: right; }
+.payment-processing-state p, .lock-box p, .sandbox-verify-form input { overflow-wrap: anywhere; }
+.profile-edit-form input, .sandbox-verify-form input, .filters-grid input, .filters-grid select { width: 100%; min-width: 0; }
+.checkout-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.ticket-actions > button, .hero-actions > button, .details-actions > button { max-width: 100%; }
+.session-main .summary-row { padding: 4px 0; }
+
+/* Details page extras */
+.details-info { min-width: 0; }
+.hero-info { min-width: 0; }
+
+/* Date strip + showtimes */
+.date-strip { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.date-pill { flex: 0 0 auto; scroll-snap-align: start; }
+.showtime-chip { min-width: min(170px, 100%); }
+.selection-summary-bar { bottom: var(--sticky-bottom); z-index: 15; }
+.theatre-card-header > div:first-child { min-width: 0; flex: 1 1 220px; }
+
+/* Seat map: scrolls inside its own box, never the page */
+.seat-map-scroll { max-width: 100%; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.modal-card { max-height: 90vh; max-height: 90dvh; }
+.modal-backdrop { overscroll-behavior: contain; }
+
+/* Notifications */
+.notif-time { white-space: normal; }
+
+/* ---------- Laptop & small desktop: 1100 and below ---------- */
+@media (max-width: 1099px) {
+  .top-navbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "left right" "center center";
+    padding: 8px 20px;
+    gap: 8px 16px;
+  }
+  .nav-left { grid-area: left; }
+  .nav-right { grid-area: right; flex-wrap: nowrap; }
+  .nav-center { grid-area: center; max-width: none; }
+  .profile-name { display: none; }
+  .profile-btn { padding: 5px; }
+  .seat-total-bar { position: static; }
+  .booker-main { padding: 16px 20px 28px; }
+}
+
+/* ---------- Tablet (portrait) and below ---------- */
+@media (max-width: 900px) {
+  .hero-content, .details-hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-content { align-items: start; min-height: 0; }
+  .hero-poster-wrap, .details-poster-wrap { width: min(220px, 60%); }
+  .theatre-filters-left, .theatre-filters-right { width: 100%; }
+  .theatre-filters-left input { flex: 1 1 100%; }
+  .theatre-filters-left button, .theatre-filters-right > * { flex: 1 1 auto; }
+  .booking-summary-panel { position: static; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  :root { --sticky-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 8px); }
+
+  /* Header: logo + city/bell/profile on row 1, search on row 2 */
+  .top-navbar {
+    position: static;                    /* tab bar handles navigation; reclaim ~118px of screen */
+    backdrop-filter: none;               /* would otherwise trap the fixed tab bar */
+    -webkit-backdrop-filter: none;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "left right" "center center";
+    padding: 8px 12px;
+    gap: 8px 10px;
+  }
+  .nav-left { display: contents; }
+  .brand-btn { grid-column: 1; grid-row: 1; }
+  .nav-logo { height: 38px; }
+  .nav-right { gap: 8px; }
+  .city-select { flex: 1 1 0; min-width: 0; max-width: 150px; padding: 8px 10px; text-overflow: ellipsis; }
+  .nav-search input { padding: 8px 14px; }
+  .nav-search button { padding: 8px 16px; }
+
+  /* Primary navigation becomes a bottom tab bar */
+  .nav-links {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex-wrap: nowrap;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(24,32,54,.98), rgba(11,16,32,.99));
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -8px 24px rgba(0,0,0,.35);
+  }
+  .nav-links .nav-link { text-align: center; padding: 10px 6px; font-size: .9rem; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .profile-dropdown { right: 0; width: min(260px, calc(100vw - 24px)); }
+
+  .booker-main { padding: 12px 12px calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 20px); }
+  .page-header-row > button { flex: 0 0 auto; padding: 8px 14px; font-size: .85rem; }
+  .page-header-row .result-count { flex: 1 1 100%; }
+  .page-header-row > .seat-page-actions-top { flex: 1 1 100%; }
+  .seat-page-actions-top button { flex: 1; }
+
+  /* Hero + movie grid */
+  .hero-section { min-height: 0; border-radius: 14px; }
+  .hero-content { padding: 16px; gap: 14px; }
+  .hero-poster-wrap, .details-poster-wrap { width: min(170px, 50%); }
+  .hero-desc { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .movie-card-title { font-size: .9375rem; padding: 10px 10px 0; }
+  .movie-card-meta { font-size: .8rem; padding: 2px 10px 10px; }
+  .movie-section { margin: 16px 0 20px; }
+  .hero-actions, .details-actions, .filters-actions, .result-actions { flex-direction: column; }
+  .hero-actions > *, .details-actions > *, .filters-actions > *, .result-actions > * { width: 100%; }
+  .details-hero { padding: 12px; }
+  .details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters-panel { padding: 12px; }
+  .filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Show selection */
+  .selection-panel, .theatre-card { padding: 12px; }
+  .date-pill { min-width: 128px; padding: 8px 10px; }
+  .showtimes-wrap { gap: 8px; }
+  .showtime-chip { flex: 1 1 calc(50% - 4px); min-width: 0; padding: 8px 10px; }
+  .theatre-count-badge { white-space: normal; }
+  .selection-summary-bar { align-items: stretch; }
+  .selection-summary-bar > div:first-child { flex: 1 1 100%; min-width: 0; }
+  .selection-summary-actions { width: 100%; }
+  .selection-summary-actions > button { flex: 1 1 0; }
+
+  /* Seat selection: smaller seats, bottom-docked total bar */
+  .seat-selection-page { --seat-size: 28px; --seat-gap: 4px; --row-label: 22px; display: flex; flex-direction: column; }
+  .seat-selection-page > * { min-width: 0; }
+  .seat-selection-page .seat-cell { font-size: .56rem; border-radius: 6px; }
+  .seat-map-panel { padding: 10px; }
+  .seat-map-scroll { padding: 8px; }
+  .screen-indicator { min-width: 200px; }
+  .seat-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; font-size: .82rem; }
+  .seat-selection-page .seat-total-bar {
+    order: 5; position: static;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 10px 12px; margin: 14px 0 0;
+  }
+  .seat-total-seats { order: 3; grid-column: 1 / -1; min-width: 0; flex: none; font-size: .88rem; }
+  .seat-total-actions { align-self: center; }
+  .seat-total-amount { font-size: 1.2rem; }
+
+  /* Modals */
+  .modal-backdrop { padding: 10px; align-items: flex-end; }
+  .modal-card { padding: 14px; border-radius: 16px 16px 12px 12px; max-height: 92vh; max-height: 92dvh; }
+  .modal-actions { flex-direction: column-reverse; }
+  .cancel-booking-actions { flex-direction: column-reverse; }
+  .cancel-booking-actions > button { width: 100%; }
+
+  /* Checkout, bookings, profile, tickets */
+  .checkout-card, .result-card { padding: 14px; }
+  .summary-row { font-size: .95rem; }
+  .summary-actions button, .ticket-actions > button, .profile-edit-form + * button { width: 100%; }
+  .ticket-actions { flex-direction: column; align-items: stretch; }
+  .ticket-actions > .muted-note { align-self: flex-start; }
+  .ticket-header { flex-wrap: wrap; }
+  .ticket-view-card { padding: 12px; }
+  .qr-svg-wrap svg { width: min(180px, 100%); height: auto; aspect-ratio: 1; }
+  .session-actions { width: 100%; }
+  .session-actions button { width: 100%; }
+  .digital-tickets-grid { gap: 18px; }
+  .dt-top { padding: 14px 14px 10px; gap: 12px; }
+  .dt-poster { width: 96px; height: 138px; }
+  .dt-main-info { flex: 1 1 calc(100% - 108px); }
+  .dt-middle { padding: 8px 14px 12px; }
+  .dt-bottom { padding: 12px 14px 14px; }
+  .dt-top-actions .dt-btn { flex: 1 1 auto; }
+
+  /* Notifications */
+  .notif-tabs { display: flex; width: 100%; }
+  .notif-tab { flex: 1; justify-content: center; }
+  .notif-card { padding: 12px; gap: 10px; }
+  .notif-icon { width: 38px; height: 38px; flex-basis: 38px; font-size: 1.1rem; }
+  .notif-actions { padding-left: 48px; }
+
+  /* Auth */
+  .auth-layout { padding: 16px; align-items: flex-start; padding-top: max(16px, 6vh); }
+  .card { padding: 22px 18px; }
+}
+

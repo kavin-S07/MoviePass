@@ -1,0 +1,47 @@
+/* ---------- Responsive overrides (owner/admin shared) ---------- */
+@media (max-width: 686px) {
+  .dash { gap: 0; }
+  .owner-main { padding: 1.125rem 1.125rem 2.25rem; }
+  .admin-form-grid { grid-template-columns: 1fr; }
+  .admin-form-grid .span-2 { grid-column: auto; }
+}
+
+@media (max-width: 603px) {
+  .dash-header { flex-direction: column; align-items: stretch; }
+  .dash-quick { width: 100%; justify-content: flex-start; }
+  .dash-quick .btn-primary, .dash-quick .btn-secondary { flex: 1 1 10rem; }
+  .dash-columns { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-field-full, .form-actions, .form-error { grid-column: auto; }
+  .filters-row { flex-direction: column; align-items: stretch; }
+  .filters-row input, .filters-row select, .filters-row button { width: 100%; flex: 1 1 auto; }
+  .pagination-row { flex-direction: column; align-items: stretch; }
+  .confirm-bar { flex-direction: column; align-items: stretch; }
+  .confirm-actions { width: 100%; justify-content: flex-end; }
+}
+
+@media (max-width: 515px) {
+  .owner-main { padding: 0.875rem 0.75rem 1.75rem; }
+  .panel, .card, .dash-header { padding: 1rem; }
+  .theatre-actions { justify-content: flex-start; }
+  .theatre-actions .btn-secondary, .theatre-actions .btn-primary { flex: 1 1 8.75rem; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .data-table th, .data-table td { padding: 0.625rem 0.5rem; font-size: .9rem; }
+  .recent-item { flex-direction: column; align-items: stretch; }
+  .table-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 322px) {
+  .owner-main { padding: 0.625rem 0.625rem 1.25rem; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .theatre-meta { grid-template-columns: 1fr; }
+  .theatre-actions { flex-direction: column; }
+  .theatre-actions .btn-secondary, .theatre-actions .btn-primary,
+  .form-actions .btn-primary, .form-actions .btn-secondary,
+  .dash-quick .btn-primary, .dash-quick .btn-secondary { width: 100%; }
+  .btn-small { width: 100%; justify-content: center; }
+  .pagination-row .table-actions { width: 100%; }
+  .pagination-row .table-actions .btn-small { flex: 1 1 7.5rem; }
+  .auth-layout { padding: 0.75rem; }
+}
+

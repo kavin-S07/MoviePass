@@ -1,0 +1,63 @@
+/* === Cinematic Theme Overrides (MoviePass) === */
+:root {
+  --bg-main: #F7F7F7;
+  --bg-secondary: #F6F4FF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --brand-primary: #6444E4;
+  --brand-primary-hover: #5335CF;
+  --btn-secondary: #E7E5F0;
+  --text-primary: #131316;
+  --text-secondary: #55556A;
+  --text-muted: #7A7A8C;
+  --border-color: #E7E5F0;
+  --success: #22C55E;
+  --warning: #F5B942;
+  --error: #EF4444;
+  --info: #6444E4;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+}
+body { background: var(--bg-main) !important; color: var(--text-primary) !important; background-image: none !important; display: block !important; min-height: 100vh; margin: 0; }
+#root { min-height: 100vh; }
+.owner-shell { background: var(--bg-main) !important; color: var(--text-primary) !important; }
+.owner-main { background: var(--bg-main) !important; color: var(--text-primary) !important; }
+.sidebar, .card, .panel, .summary-card, .theatre-card, .movie-card, .show-card, .screen-card, .admin-card, .stat-card, .dash-header, .dash-loading, .dash-error, .table-wrap, .modal, .dialog, .form-card {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+.panel, .card, .theatre-card, .movie-card, .show-card, .screen-card, .admin-card, .summary-card, .dash-header { border-radius: var(--radius-lg) !important; }
+.sidebar { background: var(--bg-secondary) !important; border-right: 1px solid var(--border-color) !important; }
+.sidebar-brand, .sidebar-footer, .sidebar-user { border-color: var(--border-color) !important; }
+.sidebar-title, .dash-header h1, .panel-head h2, h1, h2, h3, h4 { color: var(--text-primary) !important; }
+.sidebar-item, .sidebar-logout, .muted, .breadcrumb, .dash-header p, p, label span, dt, th, td, li { color: var(--text-secondary); }
+.sidebar-item { color: var(--text-secondary) !important; }
+.sidebar-item:hover { background: var(--bg-elevated) !important; color: var(--text-primary) !important; }
+.sidebar-item.active { background: rgba(100,68,228,.18) !important; color: var(--brand-primary) !important; border: 1px solid rgba(100,68,228,.35); }
+.sidebar-logout:hover { background: rgba(239,68,68,.12) !important; color: #B91C1C !important; }
+.breadcrumb { background: var(--bg-secondary) !important; color: var(--text-secondary) !important; border: 1px solid var(--border-color); }
+.btn-primary, button.btn-primary, .primary-btn { background: var(--brand-primary) !important; color: #fff !important; border: 1px solid var(--brand-primary) !important; border-radius: var(--radius-md) !important; }
+.btn-primary:hover:not(:disabled), button.btn-primary:hover:not(:disabled) { background: var(--brand-primary-hover) !important; border-color: var(--brand-primary-hover) !important; }
+.btn-secondary, button.btn-secondary, .btn-small, .link-button { background: var(--btn-secondary) !important; color: var(--text-primary) !important; border: 1px solid var(--border-color) !important; border-radius: var(--radius-md) !important; }
+.btn-secondary:hover:not(:disabled), .btn-small:hover:not(:disabled) { background: #DDD6FE !important; }
+.btn-small.danger, .danger { color: #B91C1C !important; border-color: rgba(239,68,68,.4) !important; }
+button:disabled, .btn-primary:disabled, .btn-secondary:disabled { background: #D6D2E6 !important; color: var(--text-muted) !important; border-color: #D6D2E6 !important; cursor: not-allowed !important; opacity: 1 !important; }
+input, select, textarea { background: var(--bg-secondary) !important; color: var(--text-primary) !important; border: 1px solid var(--border-color) !important; border-radius: var(--radius-md) !important; }
+input::placeholder, textarea::placeholder { color: var(--text-muted) !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--brand-primary) !important; box-shadow: 0 0 0 0.125rem rgba(100,68,228,.2) !important; outline: none !important; }
+table { color: var(--text-primary); }
+th, td { border-color: var(--border-color) !important; }
+th { color: var(--text-secondary) !important; background: var(--bg-secondary) !important; }
+tr { background: transparent !important; }
+.recent-item, .owner-row, .detail-row, .list-item, .movie-meta div, .theatre-meta div, .details-grid div { background: var(--bg-secondary) !important; border-color: var(--border-color) !important; color: var(--text-primary) !important; }
+.summary-card { border-left-color: var(--brand-primary) !important; }
+.badge-green { background: rgba(34,197,94,.18) !important; color: #16A34A !important; }
+.badge-gray { background: rgba(148,163,184,.18) !important; color: #55556A !important; }
+.badge-blue { background: rgba(59,130,246,.18) !important; color: #9988DC !important; }
+.error { color: var(--error) !important; }
+.success { color: var(--success) !important; }
+.form-field span { color: var(--text-secondary) !important; }
+.tone-red { border-left-color: var(--brand-primary) !important; }
+.tone-red::after { background: var(--brand-primary) !important; }
+a { color: inherit; }

@@ -1,0 +1,10 @@
+/* Profile/placeholder */
+.profile-card-panel { background: var(--bg-card); border:1px solid var(--border-color); border-radius: var(--radius-lg); padding:16px; max-width:700px; box-shadow: var(--shadow-sm); }
+.profile-field { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--border-color); }
+.profile-field span { color: var(--text-secondary); }
+.profile-actions { margin-top:14px; }
+.muted-note { color: var(--text-muted); margin-top:12px; }
+.placeholder-page h1 { color: var(--text-primary); margin-bottom:8px; }
+
+/* (responsive rules live in the "Responsive layer" at the end of this file) */
+
