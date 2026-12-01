@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 
 import { useAuth } from '../context/AuthContext'
-import { fetchMovies } from '../services/movies'
 import { fetchScreens } from '../services/screens'
 import { createShow } from '../services/shows'
-import { fetchTheatres } from '../services/theatres'
+import { fetchMyTheatreMovies, fetchTheatres } from '../services/theatres'
 
 export default function ShowFormPage({ onDone }) {
   const { token } = useAuth()
@@ -13,6 +12,7 @@ export default function ShowFormPage({ onDone }) {
   const [theatres, setTheatres] = useState([])
   const [screens, setScreens] = useState([])
   const [loading, setLoading] = useState(true)
+  const [moviesLoading, setMoviesLoading] = useState(false)
   const [screensLoading, setScreensLoading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
@@ -30,14 +30,18 @@ export default function ShowFormPage({ onDone }) {
   useEffect(() => {
     let cancelled = false
     setLoading(true)
-    Promise.all([fetchMovies(token), fetchTheatres(token)])
-      .then(([moviesData, theatresData]) => {
+    fetchTheatres(token)
+      .then((theatresData) => {
         if (cancelled) return
-        setMovies(moviesData)
-        setTheatres(theatresData)
+        const list = Array.isArray(theatresData) ? theatresData : []
+        setTheatres(list)
+        // If owner has exactly one theatre, preselect it for convenience.
+        if (list.length === 1) {
+          setForm((prev) => ({ ...prev, theatre_id: String(list[0].theatre_id) }))
+        }
       })
       .catch((err) => {
-        if (!cancelled) setError(err.message || 'Could not load movies/theatres')
+        if (!cancelled) setError(err.message || 'Could not load theatres')
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -47,8 +51,42 @@ export default function ShowFormPage({ onDone }) {
 
   useEffect(() => {
     if (!form.theatre_id) {
+      setMovies([])
+      setForm((prev) => (prev.movie_id ? { ...prev, movie_id: '' } : prev))
+      return
+    }
+
+    let cancelled = false
+    setMoviesLoading(true)
+    setError('')
+    fetchMyTheatreMovies(token, { theatreId: form.theatre_id })
+      .then((data) => {
+        if (cancelled) return
+        const list = Array.isArray(data) ? data : []
+        setMovies(list)
+        setForm((prev) => {
+          if (!prev.movie_id) return prev
+          const stillValid = list.some((m) => String(m.movie_id) === String(prev.movie_id))
+          return stillValid ? prev : { ...prev, movie_id: '' }
+        })
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setMovies([])
+          setError(err.message || 'Could not load movies for selected theatre')
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setMoviesLoading(false)
+      })
+
+    return () => { cancelled = true }
+  }, [form.theatre_id, token])
+
+  useEffect(() => {
+    if (!form.theatre_id) {
       setScreens([])
-      setForm((prev) => ({ ...prev, screen_id: '' }))
+      setForm((prev) => (prev.screen_id ? { ...prev, screen_id: '' } : prev))
       return
     }
 
@@ -58,7 +96,7 @@ export default function ShowFormPage({ onDone }) {
     fetchScreens(form.theatre_id, token)
       .then((data) => {
         if (cancelled) return
-        setScreens(data)
+        setScreens(Array.isArray(data) ? data : [])
       })
       .catch((err) => {
         if (!cancelled) setError(err.message || 'Could not load screens for selected theatre')
@@ -77,18 +115,20 @@ export default function ShowFormPage({ onDone }) {
     setForm((prev) => ({
       ...prev,
       [name]: value,
-      ...(name === 'theatre_id' ? { screen_id: '' } : {}),
+      ...(name === 'theatre_id' ? { screen_id: '', movie_id: '' } : {}),
     }))
   }
 
   function validate() {
-    if (!form.movie_id) return 'Please select a movie'
     if (!form.theatre_id) return 'Please select a theatre'
+    if (!form.movie_id) return 'Please select a movie'
     if (!form.screen_id) return 'Please select a screen'
     if (!form.show_date) return 'Show date is required'
     if (!form.start_time) return 'Start time is required'
     if (!form.end_time) return 'End time is required'
     if (form.end_time <= form.start_time) return 'End time must be after start time'
+    const movieBelongsToTheatre = movies.some((m) => String(m.movie_id) === String(form.movie_id))
+    if (!movieBelongsToTheatre) return 'Selected movie is not mapped to the selected theatre'
     return ''
   }
 
@@ -126,23 +166,11 @@ export default function ShowFormPage({ onDone }) {
       <header className="dash-header">
         <div>
           <h1>Schedule Show</h1>
-          <p>Select a movie, theatre, screen, and time slot for the show.</p>
+          <p>Select a theatre, movie, screen, and time slot for the show.</p>
         </div>
       </header>
 
       <form className="panel form-grid" onSubmit={handleSubmit}>
-        <label className="form-field">
-          <span>Movie<em> *</em></span>
-          <select name="movie_id" value={form.movie_id} onChange={change}>
-            <option value="">Select a movie</option>
-            {movies.map((movie) => (
-              <option key={movie.movie_id} value={movie.movie_id}>
-                {movie.movie_name}{movie.language ? ` (${movie.language})` : ''}
-              </option>
-            ))}
-          </select>
-        </label>
-
         <label className="form-field">
           <span>Theatre<em> *</em></span>
           <select name="theatre_id" value={form.theatre_id} onChange={change}>
@@ -150,6 +178,20 @@ export default function ShowFormPage({ onDone }) {
             {theatres.map((theatre) => (
               <option key={theatre.theatre_id} value={theatre.theatre_id}>
                 {theatre.name}{theatre.city ? ` - ${theatre.city}` : ''}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="form-field">
+          <span>Movie<em> *</em></span>
+          <select name="movie_id" value={form.movie_id} onChange={change} disabled={!form.theatre_id || moviesLoading}>
+            <option value="">
+              {!form.theatre_id ? 'Select a theatre first' : moviesLoading ? 'Loading movies...' : 'Select a movie'}
+            </option>
+            {movies.map((movie) => (
+              <option key={movie.movie_id} value={movie.movie_id}>
+                {movie.movie_name}{movie.language ? ` (${movie.language})` : ''}
               </option>
             ))}
           </select>
@@ -193,13 +235,13 @@ export default function ShowFormPage({ onDone }) {
           <input type="time" name="end_time" value={form.end_time} onChange={change} />
         </label>
 
+        {form.theatre_id && !moviesLoading && movies.length === 0 && (
+          <p className="muted form-field-full">No movies mapped to the selected theatre. Add movies to this theatre from the Movies page.</p>
+        )}
         {form.theatre_id && !screensLoading && !selectedTheatreHasScreens && (
           <p className="muted form-field-full">Selected theatre has no screens. Add a screen before scheduling a show.</p>
         )}
-        {movies.length === 0 && (
-          <p className="muted form-field-full">No movies available. Add a movie first from the Movies page.</p>
-        )}
-        {theatres.length === 0 && (
+        {theatres.length === 0 && !loading && (
           <p className="muted form-field-full">No theatres available. Add a theatre first.</p>
         )}
 
@@ -207,7 +249,7 @@ export default function ShowFormPage({ onDone }) {
 
         <div className="form-actions">
           <button type="button" className="btn-secondary" onClick={() => onDone({ saved: false })}>Cancel</button>
-          <button type="submit" className="btn-primary" disabled={submitting || movies.length === 0 || theatres.length === 0}>
+          <button type="submit" className="btn-primary" disabled={submitting || !form.theatre_id || movies.length === 0 || theatres.length === 0}>
             {submitting ? 'Scheduling...' : 'Create Show'}
           </button>
         </div>

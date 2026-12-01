@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from Modules.Auth import Service as AuthService
 from Modules.Shows import Repository
+from Modules.Theatres import Repository as TheatreRepository
 
 
 def _row_to_dict(row):
@@ -64,6 +65,13 @@ def create_show(db: Session, token: str, payload):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You do not have access to this screen",
+        )
+
+    mapping = TheatreRepository.get_theatre_movie(db, theatre.theatre_id, movie.movie_id)
+    if not mapping:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Selected movie is not mapped to the selected theatre",
         )
 
     # Basic overlap/conflict prevention for the same screen/date/time window.
