@@ -2,7 +2,7 @@ from fastapi import Request
 from fastapi.responses import JSONResponse
 from jose import JWTError
 
-from Modules.Auth.Dependencies import ACCESS_COOKIE_NAME
+from Modules.Auth.Dependencies import request_access_token
 from config.Jwt import decode_access_token
 
 
@@ -37,7 +37,7 @@ async def verify_jwt(request: Request, call_next):
     if auth_header.startswith("Bearer "):
         token = auth_header[len("Bearer "):].strip()
     else:
-        token = request.cookies.get(ACCESS_COOKIE_NAME, "").strip()
+        token = request_access_token(request)
 
     if not token:
         token = request.query_params.get("token", "").strip()

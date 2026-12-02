@@ -145,28 +145,16 @@ function ShowDetailsCard({ detail }) {
   )
 }
 
-function DigitalTicketCard({ detail, ticket, onPrint, onDownloadPdf }) {
+function DigitalTicketCard({ ticket, onPrint, onDownloadPdf, onCopyRef }) {
   return (
     <section className="details-card details-card-ticket">
       <div className="details-card-head">
         <h2>Digital E-Ticket</h2>
         {ticket && <span className="dt-status-pill dt-status-success">QR Available</span>}
       </div>
-      <div className="details-info-list">
-        <div className="details-info-item"><span>Movie</span><strong>{detail.movie_name || 'N/A'}</strong></div>
-        <div className="details-info-item"><span>Booking Reference</span><strong>{detail.booking_reference || `#${detail.booking_id}`}</strong></div>
-        {ticket?.ticket_reference && (
-          <div className="details-info-item"><span>Ticket Reference</span><strong>{ticket.ticket_reference}</strong></div>
-        )}
-        <div className="details-info-item"><span>Theatre</span><strong>{detail.theatre_name || 'N/A'}</strong></div>
-        <div className="details-info-item"><span>Screen</span><strong>{detail.screen_name || 'N/A'}</strong></div>
-        <div className="details-info-item"><span>Date & Time</span><strong>{fmtDate(detail.show_date)}{fmtTime(detail.show_time) ? ` • ${fmtTime(detail.show_time)}` : ''}</strong></div>
-        <div className="details-info-item"><span>Seats</span><strong>{(detail.seat_numbers || []).join(', ') || 'N/A'}</strong></div>
-        <div className="details-info-item"><span>Total Amount</span><strong>{money(detail.total_amount, detail.currency)}</strong></div>
-      </div>
       <div className="details-qr-wrap">
         {ticket ? (
-          <TicketView ticket={ticket} onPrint={onPrint} onDownloadPdf={onDownloadPdf} />
+          <TicketView ticket={ticket} onPrint={onPrint} onDownloadPdf={onDownloadPdf} onCopyRef={onCopyRef} />
         ) : (
           <div className="details-qr-empty"><p>Digital ticket is being generated. It will be available shortly.</p></div>
         )}
@@ -282,10 +270,10 @@ export default function BookingDetailsPage({ bookingId, onBack }) {
       </section>
 
       {/* Main info grid */}
-      <div className="details-grid">
+      <div className="booking-grid">
         <MovieInfoCard detail={detail} />
         <ShowDetailsCard detail={detail} />
-        <DigitalTicketCard detail={detail} ticket={ticket} onPrint={printTicket} onDownloadPdf={downloadPdf} />
+        <DigitalTicketCard detail={detail} ticket={ticket} onPrint={printTicket} onDownloadPdf={downloadPdf} onCopyRef={copyRef} />
         <PaymentSummaryCard detail={detail} />
       </div>
 

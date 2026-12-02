@@ -34,7 +34,6 @@
 .booking-details-page .details-confirmation-badges { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 .booking-details-page .details-confirmation-pill { white-space:nowrap; }
 
-.booking-details-page .details-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px), 1fr)); gap:18px; align-items:start; }
 .booking-details-page .details-card {
   background: var(--bg-card); border:1px solid var(--border-color); border-radius:16px;
   padding:18px; height:100%; box-shadow: var(--shadow-sm);
@@ -85,3 +84,43 @@
 .shows-showtime.unavailable { opacity:.6; cursor:not-allowed; }
 .shows-showtime.unavailable:hover { box-shadow: none; }
 
+
+/* ===== Booking Details layout fix ===== */
+.booking-details-page .booking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.booking-details-page .details-card { min-width: 0; height: auto; }
+
+/* Movie card: poster left, info right */
+.booking-details-page .details-card-body { display: flex; gap: 16px; align-items: flex-start; }
+.booking-details-page .details-poster-wrap { flex: 0 0 120px; border-radius: 12px; overflow: hidden; }
+.booking-details-page .details-poster { width: 100%; height: 100%; object-fit: cover; display: block; }
+.booking-details-page .placeholder-poster {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-secondary); color: var(--text-muted); font-size: .8rem;
+}
+.booking-details-page .movie-info-text { flex: 1 1 auto; min-width: 0; }
+
+/* Label / value rows: label never wraps, value takes the rest */
+.booking-details-page .details-info-item { align-items: flex-start; }
+.booking-details-page .details-info-item span { flex: 0 0 auto; white-space: nowrap; }
+.booking-details-page .details-info-item strong { flex: 1 1 auto; min-width: 0; text-align: right; }
+
+/* Ticket inside its card: stack details and QR, hide duplicate buttons */
+.booking-details-page .ticket-view-card { box-shadow: none; border: none; padding: 0; background: transparent; width: 100%; }
+.booking-details-page .ticket-body-grid { grid-template-columns: 1fr; }
+.booking-details-page .ticket-qr-block { order: -1; }
+.booking-details-page .ticket-actions { display: none; }
+.booking-details-page .ticket-header { flex-wrap: wrap; }
+.booking-details-page .details-qr-wrap { margin-top: 0; }
+
+/* Tablet / mobile: single column */
+@media (max-width: 900px) {
+  .booking-details-page .booking-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .booking-details-page .details-card-body { flex-direction: column; }
+}

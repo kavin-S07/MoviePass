@@ -155,6 +155,7 @@ export function refreshAccessToken() {
         credentials: 'include',
         headers: {
           'X-Requested-With': 'XMLHttpRequest',
+          'X-App': 'owner',
         },
       })
     } catch {
@@ -214,6 +215,7 @@ export async function apiFetch(path, options = {}) {
       method,
       credentials: 'include',
       headers: {
+        'X-App': 'owner',
         ...(body ? { 'Content-Type': 'application/json' } : {}),
         ...(effectiveToken ? { Authorization: `Bearer ${effectiveToken}` } : {}),
       },

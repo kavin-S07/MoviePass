@@ -8,7 +8,12 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from Modules.Auth import Repository
-from Modules.Auth.Dependencies import ACCESS_COOKIE_NAME
+from Modules.Auth.Dependencies import (
+    access_cookie_name,
+    get_app_kind,
+    refresh_cookie_name,
+    request_refresh_token,
+)
 from config.Jwt import (
     ACCESS_TOKEN_EXPIRY,
     REFRESH_TOKEN_EXPIRY,
@@ -25,6 +30,8 @@ from config.Jwt import (
 )
 
 REFRESH_COOKIE_NAME = "refresh_token"
+BOOKER_REFRESH_COOKIE_NAME = "booker_refresh_token"
+OWNER_REFRESH_COOKIE_NAME = "owner_refresh_token"
 REFRESH_COOKIE_PATH = "/auth"
 
 
@@ -124,10 +131,10 @@ def assess_refresh_risk(session, request: Request):
     return risk
 
 
-def set_refresh_cookie(response: Response, refresh_token: str):
+def set_refresh_cookie(response: Response, refresh_token: str, app: str | None = "booker"):
 
     response.set_cookie(
-        key=REFRESH_COOKIE_NAME,
+        key=refresh_cookie_name(app),
         value=refresh_token,
         httponly=True,
         secure=refresh_cookie_secure(),
@@ -137,10 +144,10 @@ def set_refresh_cookie(response: Response, refresh_token: str):
     )
 
 
-def clear_refresh_cookie(response: Response):
+def clear_refresh_cookie(response: Response, app: str | None = "booker"):
 
     response.delete_cookie(
-        key=REFRESH_COOKIE_NAME,
+        key=refresh_cookie_name(app),
         path=REFRESH_COOKIE_PATH,
         httponly=True,
         secure=refresh_cookie_secure(),
@@ -151,10 +158,10 @@ def clear_refresh_cookie(response: Response):
 # The access token lives in an HttpOnly cookie so it is never exposed
 # to JavaScript; the browser sends it automatically on API requests
 # (credentials: 'include').
-def set_access_cookie(response: Response, access_token: str):
+def set_access_cookie(response: Response, access_token: str, app: str | None = "booker"):
 
     response.set_cookie(
-        key=ACCESS_COOKIE_NAME,
+        key=access_cookie_name(app),
         value=access_token,
         httponly=True,
         secure=refresh_cookie_secure(),
@@ -164,10 +171,10 @@ def set_access_cookie(response: Response, access_token: str):
     )
 
 
-def clear_access_cookie(response: Response):
+def clear_access_cookie(response: Response, app: str | None = "booker"):
 
     response.delete_cookie(
-        key=ACCESS_COOKIE_NAME,
+        key=access_cookie_name(app),
         path="/",
         httponly=True,
         secure=refresh_cookie_secure(),
@@ -197,11 +204,12 @@ def _create_session_record(db: Session, user_id: int, jti: str, expires_at, requ
 
 def issue_session_tokens(db: Session, user, request: Request):
 
-    access_token = create_access_token(user.id, user.role)
-
     refresh_token, jti, expires_at = create_refresh_token(user.id)
 
     _create_session_record(db, user.id, jti, expires_at, request)
+
+    # Bind access token to the active refresh-session identifier.
+    access_token = create_access_token(user.id, user.role, jti=jti)
 
     return access_token, refresh_token
 
@@ -296,8 +304,8 @@ def _signup(db: Session, user_data, request: Request, response: Response, role: 
 
         message = "Signup successful. Your application is pending Admin approval."
 
-    set_refresh_cookie(response, refresh_token)
-    set_access_cookie(response, access_token)
+    set_refresh_cookie(response, refresh_token, app=get_app_kind(request))
+    set_access_cookie(response, access_token, app=get_app_kind(request))
 
     return _auth_response(message, new_user, access_token)
 
@@ -339,17 +347,17 @@ def login_user(db: Session, login_data, request: Request, response: Response):
 
     db.commit()
 
-    set_refresh_cookie(response, refresh_token)
-    set_access_cookie(response, access_token)
+    set_refresh_cookie(response, refresh_token, app=get_app_kind(request))
+    set_access_cookie(response, access_token, app=get_app_kind(request))
 
     return _auth_response("Login successful", user, access_token)
 
 
-def _auth_error(response: Response, clear_cookie: bool = True):
+def _auth_error(response: Response, clear_cookie: bool = True, app: str | None = "booker"):
 
     if clear_cookie:
 
-        clear_refresh_cookie(response)
+        clear_refresh_cookie(response, app=app)
 
     headers = {}
 
@@ -370,11 +378,12 @@ def refresh_user_session(db: Session, request: Request, response: Response):
 
     enforce_csrf_for_cookie_auth(request)
 
-    token = request.cookies.get(REFRESH_COOKIE_NAME)
+    app = get_app_kind(request)
+    token = request_refresh_token(request)
 
     if not token:
 
-        _auth_error(response, clear_cookie=True)
+        _auth_error(response, clear_cookie=True, app=app)
 
     try:
 
@@ -382,7 +391,7 @@ def refresh_user_session(db: Session, request: Request, response: Response):
 
     except JWTError:
 
-        _auth_error(response, clear_cookie=True)
+        _auth_error(response, clear_cookie=True, app=app)
 
     try:
 
@@ -390,13 +399,13 @@ def refresh_user_session(db: Session, request: Request, response: Response):
 
     except (TypeError, ValueError):
 
-        _auth_error(response, clear_cookie=True)
+        _auth_error(response, clear_cookie=True, app=app)
 
     jti = payload.get("jti")
 
     if not jti:
 
-        _auth_error(response, clear_cookie=True)
+        _auth_error(response, clear_cookie=True, app=app)
 
     session = Repository.get_refresh_session_by_hash(
         db,
@@ -408,11 +417,11 @@ def refresh_user_session(db: Session, request: Request, response: Response):
 
     if not session:
 
-        _auth_error(response, clear_cookie=True)
+        _auth_error(response, clear_cookie=True, app=app)
 
     if session.user_id != user_id:
 
-        _auth_error(response, clear_cookie=True)
+        _auth_error(response, clear_cookie=True, app=app)
 
     expires_at = session.expires_at
 
@@ -429,12 +438,12 @@ def refresh_user_session(db: Session, request: Request, response: Response):
             session.last_used_at = now
             db.commit()
 
-        _auth_error(response, clear_cookie=True)
+        _auth_error(response, clear_cookie=True, app=app)
 
     # Compare presented token identity (hash comparison helper kept centralized).
     if not refresh_tokens_match(hash_refresh_token(jti), hash_refresh_token(session.refresh_token_hash)):
 
-        _auth_error(response, clear_cookie=True)
+        _auth_error(response, clear_cookie=True, app=app)
 
     assess_refresh_risk(session, request)
 
@@ -445,21 +454,22 @@ def refresh_user_session(db: Session, request: Request, response: Response):
         Repository.revoke_refresh_session(session)
         session.last_used_at = now
         db.commit()
-        _auth_error(response, clear_cookie=True)
+        _auth_error(response, clear_cookie=True, app=app)
 
     # Rotate: invalidate old session and issue a new one atomically.
     Repository.revoke_refresh_session(session)
     session.last_used_at = now
 
-    new_access_token = create_access_token(user.id, user.role)
     new_refresh_token, new_jti, new_expires_at = create_refresh_token(user.id)
 
     _create_session_record(db, user.id, new_jti, new_expires_at, request)
 
+    new_access_token = create_access_token(user.id, user.role, jti=new_jti)
+
     db.commit()
 
-    set_refresh_cookie(response, new_refresh_token)
-    set_access_cookie(response, new_access_token)
+    set_refresh_cookie(response, new_refresh_token, app=app)
+    set_access_cookie(response, new_access_token, app=app)
 
     return {
         "access_token": new_access_token,
@@ -471,7 +481,8 @@ def logout_user_session(db: Session, request: Request, response: Response):
 
     enforce_csrf_for_cookie_auth(request)
 
-    token = request.cookies.get(REFRESH_COOKIE_NAME)
+    app = get_app_kind(request)
+    token = request_refresh_token(request)
 
     if token:
 
@@ -494,13 +505,13 @@ def logout_user_session(db: Session, request: Request, response: Response):
 
             db.rollback()
 
-    clear_access_cookie(response)
-    clear_refresh_cookie(response)
+    clear_access_cookie(response, app=app)
+    clear_refresh_cookie(response, app=app)
 
     return {"message": "Logout successful"}
 
 
-def logout_all_user_sessions(db: Session, token: str, response: Response):
+def logout_all_user_sessions(db: Session, token: str, response: Response, app: str | None = "booker"):
 
     user = get_authenticated_user(db, token)
 
@@ -508,8 +519,8 @@ def logout_all_user_sessions(db: Session, token: str, response: Response):
 
     db.commit()
 
-    clear_access_cookie(response)
-    clear_refresh_cookie(response)
+    clear_access_cookie(response, app=app)
+    clear_refresh_cookie(response, app=app)
 
     return {"message": "All sessions logged out"}
 
@@ -519,7 +530,7 @@ def list_user_sessions(db: Session, token: str, request: Request):
     user = get_authenticated_user(db, token)
 
     current_jti = None
-    cookie_token = request.cookies.get(REFRESH_COOKIE_NAME)
+    cookie_token = request_refresh_token(request)
 
     if cookie_token:
 
@@ -570,7 +581,7 @@ def revoke_user_session(db: Session, token: str, session_id: int, request: Reque
     Repository.revoke_refresh_session(session)
     db.commit()
 
-    cookie_token = request.cookies.get(REFRESH_COOKIE_NAME)
+    cookie_token = request_refresh_token(request)
 
     if cookie_token:
 
@@ -580,7 +591,7 @@ def revoke_user_session(db: Session, token: str, session_id: int, request: Reque
 
             if payload.get("jti") == session.refresh_token_hash:
 
-                clear_refresh_cookie(response)
+                clear_refresh_cookie(response, app=get_app_kind(request))
 
         except JWTError:
 
@@ -602,10 +613,12 @@ def get_authenticated_user(db: Session, token: str):
             detail="Invalid or expired token"
         )
 
-    user = Repository.get_user_by_id(
-        db,
-        int(payload["sub"])
-    )
+    try:
+        user_id = int(payload["sub"])
+    except (KeyError, TypeError, ValueError):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired token")
+
+    user = Repository.get_user_by_id(db, user_id)
 
     if not user:
 
@@ -613,6 +626,23 @@ def get_authenticated_user(db: Session, token: str):
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token"
         )
+
+    # If a session-bound access token is present, verify active session is not revoked/expired.
+    session_jti = payload.get("jti")
+    if session_jti:
+        session = Repository.get_refresh_session_by_hash(db, session_jti)
+        if session is not None:
+            now = datetime.now(timezone.utc)
+            expires_at = session.expires_at
+            if expires_at is not None and expires_at.tzinfo is None:
+                expires_at = expires_at.replace(tzinfo=timezone.utc)
+            if (
+                session.user_id != user_id
+                or not session.is_active
+                or session.revoked_at is not None
+                or (expires_at is not None and expires_at <= now)
+            ):
+                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired token")
 
     return user
 
@@ -667,36 +697,13 @@ def get_admin_user(db: Session, token: str):
 # Verify the caller is an approved Theatre Owner (or Admin)
 def get_current_owner(db: Session, token: str):
 
-    try:
+    user = get_authenticated_user(db, token)
 
-        payload = decode_access_token(token)
-
-    except JWTError:
-
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or expired token"
-        )
-
-    role = payload.get("role")
-
-    if role not in ("THEATRE_OWNER", "ADMIN"):
+    if user.role not in ("THEATRE_OWNER", "ADMIN"):
 
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Only Theatre Owners can access this resource"
-        )
-
-    user = Repository.get_user_by_id(
-        db,
-        int(payload["sub"])
-    )
-
-    if not user:
-
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="User not found"
         )
 
     if user.role == "THEATRE_OWNER" and user.approval_status != "APPROVED":

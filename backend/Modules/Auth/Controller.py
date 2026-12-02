@@ -5,7 +5,7 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
 from Modules.Auth import Service, SocialService
-from Modules.Auth.Dependencies import get_token
+from Modules.Auth.Dependencies import get_app_kind, get_token
 from Modules.Auth.Schema import (
     ApprovalActionResponse,
     AuthResponse,
@@ -141,15 +141,18 @@ def logout(
     status_code=status.HTTP_200_OK
 )
 def logout_all(
+    request: Request,
     response: Response,
     db: Session = Depends(get_db),
     token: str = Depends(get_token)
 ):
 
+    from Modules.Auth.Dependencies import get_app_kind
     return Service.logout_all_user_sessions(
         db,
         token,
-        response
+        response,
+        app=get_app_kind(request)
     )
 
 
@@ -348,12 +351,14 @@ async def social_callback(
         status_code=status.HTTP_307_TEMPORARY_REDIRECT
     )
 
+    app = request.session.get("oauth_app", "booker")
+
     if refresh_token:
 
-        Service.set_refresh_cookie(redirect, refresh_token)
+        Service.set_refresh_cookie(redirect, refresh_token, app=app)
 
     else:
 
-        Service.clear_refresh_cookie(redirect)
+        Service.clear_refresh_cookie(redirect, app=app)
 
     return redirect
